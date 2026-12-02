@@ -37,10 +37,7 @@
     .screen.active { display: block; }
     @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-    .hero {
-      background: linear-gradient(160deg, #16181f 0%, #0c0d12 70%);
-      border: 1px solid var(--border); border-radius: 24px; padding: 22px; margin-bottom: 16px;
-    }
+    .hero { background: linear-gradient(160deg, #16181f 0%, #0c0d12 70%); border: 1px solid var(--border); border-radius: 24px; padding: 22px; margin-bottom: 16px; }
     .user-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .avatar {
       width: 48px; height: 48px; border-radius: 50%;
@@ -87,6 +84,7 @@
     .li-green { background: rgba(52,199,123,.12); }
     .li-text { flex: 1; }
     .li-title { font-size: 15px; font-weight: 600; }
+    .li-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .chevron { color: var(--muted); }
 
     .page-hint { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
@@ -302,7 +300,7 @@
     </div>
     <button class="btn-gradient" onclick="createDeal()">🛡 Создать сделку</button>
     <div class="page-hint" style="margin-top:12px; text-align:center">
-      Скопируй приглашение и отправь продавцу: он откроет сделку у себя.
+      По приглашению продавец попадёт сразу на экран сделки.
     </div>
   </div>
 
@@ -416,7 +414,7 @@
   // ===== Юзернейм твоего бота =====
   const BOT_USERNAME = "pgpgfdgdbot";
 
-  // ===== Имя из Telegram =====
+  // ===== Профиль из Telegram =====
   let MY_USERNAME = '';
   try {
     if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
@@ -543,13 +541,17 @@
     toast('Сделка создана! Отправь приглашение продавцу');
   }
 
-  // ===== Ссылка-приглашение =====
+  // ===== Payload сделки (общий для ссылки-приглашения) =====
+  function dealPayload(d) {
+    return 'deal_' + d.code + '_' + Math.round(d.price * 100) + '_' +
+      (d.creatorName || 'nouser') + '_' + d.title.replace(/[\s_]+/g, '_').slice(0, 12);
+  }
+
+  // ===== Ссылка-приглашение: сразу мини-апп со сделкой =====
   function dealLink(code) {
     const d = loadDeals().find(x => x.code === code);
     if (!d) return '';
-    const payload = 'deal_' + d.code + '_' + Math.round(d.price * 100) + '_' +
-      (d.creatorName || 'nouser') + '_' + d.title.replace(/\s+/g, '_').slice(0, 24);
-    return 'https://t.me/' + BOT_USERNAME + '?start=' + payload;
+    return 'https://t.me/' + BOT_USERNAME + '?startapp=' + dealPayload(d);
   }
 
   function copyLink(code) {
@@ -574,11 +576,8 @@
     document.body.removeChild(ta);
   }
 
-  // ===== Действия внутри приложения =====
-  // Основной путь — sendData: приложение закроется, бот зафиксирует действие.
-  // Запасной путь — открытие бота с кодом действия, если sendData не сработал.
+  // ===== Действия: sendData, если доступен; иначе — через бота =====
   function act(action, code) {
-    // Сначала фиксируем локально, чтобы экран сразу показал прогресс
     const all = loadDeals();
     const d = all.find(x => x.code === code);
     if (d) {
@@ -587,13 +586,32 @@
       saveDealsLocal(all);
       openDeal(code);
     }
-    // sendData есть всегда как метод, но работает не во всех сценариях запуска —
-    // поэтому пробуем и при ошибке падаем на ссылку
     try {
       tg.sendData(JSON.stringify({ action: action, code: code }));
     } catch (e) {
+      // sendData не работает при открытии по прямой ссылке — идём через бота
       const p = action === 'pass' ? 'P' : 'C';
       tg.openTelegramLink('https://t.me/' + BOT_USERNAME + '?start=act_' + p + '_' + code);
+    }
+  }
+
+  // ===== Продавец принимает сделку =====
+  function acceptSale(code) {
+    const all = loadDeals();
+    const d = all.find(x => x.code === code);
+    if (!d) return;
+    d.stage = 1;
+    d.stageTimes[0] = new Date().toLocaleString('ru-RU');
+    saveDealsLocal(all);
+    openDeal(code);
+    // Сообщаем боту: sendData, если доступен; иначе — через ссылку с полным payload
+    try {
+      tg.sendData(JSON.stringify({
+        action: 'accept', code: code,
+        title: d.title, price: d.price, creatorName: d.creatorName
+      }));
+    } catch (e) {
+      tg.openTelegramLink('https://t.me/' + BOT_USERNAME + '?start=' + dealPayload(d));
     }
   }
 
@@ -623,8 +641,9 @@
     document.getElementById('d-stages').innerHTML = html;
 
     const hints = [
-      'Отправь продавцу @' + d.partner + ' приглашение ниже — он откроет сделку у себя.',
-      isSeller ? 'Подарок получен? Жми «Передал подарок» ниже.' : 'Продавец готовит подарок. Как передаст — здесь появится кнопка подтверждения.',
+      isSeller ? 'Ты продавец этой сделки. Нажми «Принять сделку» — покупатель получит уведомление.' :
+        'Отправь продавцу @' + d.partner + ' приглашение ниже — он попадёт прямо на сделку.',
+      isSeller ? 'Подарок получен? Жми «Передал подарок» ниже.' : 'Продавец готовит подарок. Как передаст — появится кнопка подтверждения.',
       isSeller ? 'Покупатель проверяет подарок и подтвердит получение.' : 'Проверь подарок. Всё ок? Жми «Подтвердить получение».',
       'Готово! Средства переведены продавцу.'
     ];
@@ -635,17 +654,16 @@
     document.getElementById('d-seller').textContent = isSeller ? '@' + (MY_USERNAME || 'ты') : '@' + d.partner;
     document.getElementById('d-buyer').textContent = isSeller ? '@' + (d.creatorName || '—') : '@' + (MY_USERNAME || 'ты');
 
-    // Кнопки действий по роли и этапу
     let actions = '';
     if (d.stage >= 4) {
       actions = '<div class="done-note">🏁 Сделка завершена — средства переведены продавцу</div>';
     } else if (d.stage === 0) {
       if (isSeller) {
-        actions = '<div class="waiting"><span class="pulse-sm"></span> Покупатель отправит тебе приглашение в чат</div>';
+        actions = '<button class="btn-gradient" onclick="acceptSale(\'' + d.code + '\')">🛡 Принять сделку</button>';
       } else {
         actions = '<div class="link-box">' +
           '<div style="font-weight:700;color:var(--text);margin-bottom:6px">Приглашение для продавца</div>' +
-          'Отправь его продавцу @' + d.partner + ' — по нему откроется сделка.' +
+          'Отправь его продавцу @' + d.partner + ' — он попадёт прямо на сделку.' +
           '<div class="link-text">' + dealLink(code) + '</div>' +
           '<button class="btn-gradient" onclick="copyLink(\'' + d.code + '\')">Скопировать приглашение</button></div>';
       }
@@ -665,7 +683,38 @@
     go('deal');
   }
 
-  // ===== Синхронизация: пинги бота приходят ссылками с состоянием =====
+  // ===== Вход по приглашению: startapp открывает приложение сразу на сделке =====
+  function syncFromStartapp() {
+    let payload = '';
+    try { payload = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || ''; } catch (e) {}
+    if (!payload || !payload.startsWith('deal_')) return;
+
+    const chunks = payload.split('_');
+    const code = (chunks[1] || '').toUpperCase();
+    const price = parseInt(chunks[2] || '0', 10) / 100;
+    const creatorName = (chunks[3] || '').toLowerCase();
+    const title = chunks.slice(4).join(' ').replace(/_/g, ' ') || 'Сделка';
+    if (!code) return;
+
+    const all = loadDeals();
+    let d = all.find(x => x.code === code);
+    if (!d) {
+      d = {
+        code, title, price,
+        partner: creatorName,
+        role: 'Продавец', stage: 0,
+        stageTimes: ['', '', '', ''],
+        creatorName: creatorName
+      };
+      all.unshift(d);
+      saveDealsLocal(all);
+      renderDeals();
+      renderState();
+    }
+    openDeal(d.code);
+  }
+
+  // ===== Синхронизация: пинги бота несут состояние в параметрах ссылки =====
   function syncFromUrl() {
     const q = new URLSearchParams(window.location.search);
     const code = q.get('d');
@@ -690,7 +739,7 @@
 
   // ===== Поддержка =====
   function openSupport() {
-    const link = 'https://t.me/' + BOT_USERNAME + '?start=support';
+    const link = 'https://t.me/' + pgpgfdgdbot + '?start=support';
     if (tg.openTelegramLink) tg.openTelegramLink(link);
     else window.open(link, '_blank');
   }
@@ -702,7 +751,8 @@
     document.getElementById('stat-success').textContent = all.filter(d => d.stage >= 4).length;
   }
 
-  syncFromUrl();   // если открыли по пингу от бота — подтягиваем состояние
+  syncFromStartapp();  // приглашение: сразу экран сделки
+  syncFromUrl();       // пинг от бота: подтянуть состояние
   renderDeals();
   renderState();
 </script>
