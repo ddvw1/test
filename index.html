@@ -21,14 +21,13 @@
         background-color: var(--bg-color);
         color: var(--text-main);
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        padding-bottom: 80px; /* Место под нижнюю панель */
+        padding-bottom: 90px;
+        -webkit-font-smoothing: antialiased;
       }
 
-      .container {
-        padding: 16px;
-      }
+      .container { padding: 16px; }
 
-      /* Верхняя карточка с балансом (как на скриншоте) */
+      /* Верхняя карточка профиля */
       .balance-card {
         background: var(--card-bg);
         border-radius: 24px;
@@ -46,8 +45,8 @@
       }
 
       .avatar {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         background-color: #3a3a3c;
         display: flex;
@@ -55,18 +54,11 @@
         justify-content: center;
         font-weight: bold;
         color: var(--text-secondary);
+        flex-shrink: 0;
       }
 
-      .balance-label {
-        color: var(--text-secondary);
-        font-size: 14px;
-      }
-
-      .balance-value {
-        font-size: 32px;
-        font-weight: 700;
-        color: var(--text-main);
-      }
+      .user-name { font-weight: 600; font-size: 16px; }
+      .user-tag { font-size: 12px; color: var(--text-secondary); }
 
       .guarantee-badge {
         background: rgba(138, 181, 235, 0.15);
@@ -77,6 +69,13 @@
         font-weight: 600;
         margin-bottom: 16px;
         display: inline-block;
+      }
+
+      .balance-label { color: var(--text-secondary); font-size: 14px; }
+      .balance-value {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 18px;
       }
 
       .action-buttons {
@@ -95,20 +94,11 @@
         transition: opacity 0.2s;
       }
 
-      .btn-primary {
-        background-color: var(--text-main);
-        color: var(--bg-color);
-      }
-
-      .btn-secondary {
-        background-color: transparent;
-        border: 1px solid var(--border-color);
-        color: var(--text-main);
-      }
-
+      .btn-primary { background-color: #f2f2f7; color: var(--bg-color); }
+      .btn-secondary { background-color: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
       .btn:active { opacity: 0.8; }
 
-      /* Секция монет */
+      /* Монетки */
       .coins-section {
         background: var(--card-bg);
         border-radius: 16px;
@@ -118,31 +108,19 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
       }
 
-      .coins-info {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .coins-title {
-        font-weight: 600;
-        font-size: 16px;
-      }
-
-      .coins-desc {
-        font-size: 12px;
-        color: var(--text-secondary);
-        margin-top: 4px;
-      }
-
+      .coins-title { font-weight: 600; font-size: 16px; }
+      .coins-desc { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
       .coins-count {
         font-weight: 700;
         color: var(--accent-blue);
-        font-size: 18px;
+        font-size: 20px;
+        flex-shrink: 0;
       }
 
-      /* Сетка карточек действий */
+      /* Карточки действий */
       .actions-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -155,38 +133,33 @@
         border-radius: 16px;
         padding: 16px;
         border: 1px solid var(--border-color);
-        text-align: center;
+        text-align: left;
         cursor: pointer;
+        transition: opacity 0.2s;
       }
+
+      .action-card:active { opacity: 0.8; }
 
       .action-icon {
         width: 40px;
         height: 40px;
-        background: rgba(255,255,255,0.1);
+        background: rgba(255, 255, 255, 0.1);
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin: 0 auto 12px;
+        margin-bottom: 12px;
         font-size: 20px;
       }
 
-      .action-title {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text-main);
-      }
-
-      .action-subtitle {
-        font-size: 11px;
-        color: var(--text-secondary);
-      }
+      .action-title { font-size: 14px; font-weight: 600; }
+      .action-subtitle { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
 
       /* Поиск */
       .search-bar {
         background: var(--card-bg);
         border-radius: 12px;
-        padding: 12px;
+        padding: 12px 14px;
         border: 1px solid var(--border-color);
         margin-bottom: 20px;
         display: flex;
@@ -198,15 +171,50 @@
         flex: 1;
         background: transparent;
         border: none;
+        outline: none;
         color: var(--text-main);
         font-size: 16px;
       }
 
-      .search-input::placeholder {
+      .search-input::placeholder { color: var(--text-secondary); }
+
+      /* Сервисные ссылки */
+      .section-title {
+        font-size: 13px;
         color: var(--text-secondary);
+        margin-bottom: 10px;
       }
 
-      /* Нижняя панель навигации (как в Telegram) */
+      .service-item {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 14px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+
+      .service-item:active { opacity: 0.8; }
+
+      .service-icon {
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .service-text h4 { font-size: 14px; font-weight: 600; flex: 1; }
+      .arrow { color: var(--text-secondary); }
+
+      /* Нижняя панель навигации */
       .nav-bar {
         position: fixed;
         bottom: 0;
@@ -214,7 +222,7 @@
         width: 100%;
         background: var(--card-bg);
         border-top: 1px solid var(--border-color);
-        padding: 12px 16px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -226,113 +234,73 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        gap: 3px;
         color: var(--text-secondary);
         font-size: 10px;
         cursor: pointer;
+        flex: 1;
       }
 
-      .nav-item.active {
-        color: var(--accent-blue);
-      }
+      .nav-item.active { color: var(--accent-blue); }
+      .nav-icon { font-size: 22px; }
 
-      .nav-icon {
-        font-size: 22px;
-        margin-bottom: 4px;
-      }
-
-      .nav-badge {
-        position: absolute;
-        top: -4px;
-        right: -4px;
-        background: var(--accent-blue);
-        color: var(--bg-color);
-        font-size: 10px;
-        padding: 2px 6px;
-        border-radius: 10px;
-      }
-
-      /* Сервисные ссылки */
-      .service-links {
-        margin-top: 20px;
-      }
-
-      .service-item {
-        background: var(--card-bg);
-        border-radius: 12px;
-        padding: 14px;
-        border: 1px solid var(--border-color);
-        margin-bottom: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .service-icon {
-        width: 24px;
-        height: 24px;
-        background: rgba(255,255,255,0.1);
-        border-radius: 8px;
+      .nav-create {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #63b3ed, #4c6ef5);
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-right: 12px;
+        font-size: 26px;
+        color: #ffffff;
+        margin-top: -26px;
+        box-shadow: 0 4px 16px rgba(99, 179, 237, 0.4);
+        cursor: pointer;
         flex-shrink: 0;
       }
-
-      .service-text h4 {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text-main);
-      }
-
-      .service-text p {
-        font-size: 12px;
-        color: var(--text-secondary);
-      }
-
     </style>
   </head>
   <body>
     <div class="container">
-      <!-- Карточка баланса -->
+      <!-- Карточка профиля и баланса -->
       <div class="balance-card">
         <div class="balance-header">
           <div class="avatar">DD</div>
           <div>
-            <div style="font-weight: 600;">ddvw!/html</div>
-            <div style="font-size: 12px; color: var(--text-secondary);">@htmlxdd</div>
+            <div class="user-name">ddvw!/html</div>
+            <div class="user-tag">@htmlxdd</div>
           </div>
         </div>
-        
-        <div class="guarantee-badge">
-          Гарант держит оплату до подтверждения
-        </div>
 
+        <div class="guarantee-badge">🛡 Гарант держит оплату до подтверждения</div>
+
+        <div class="balance-label">Баланс</div>
         <div class="balance-value" id="balance">0,00 ₽</div>
 
         <div class="action-buttons">
-          <button class="btn btn-primary" onclick="alert('Функция пополнения в разработке')">Пополнить</button>
-          <button class="btn btn-secondary" onclick="alert('Функция вывода в разработке')">Вывести</button>
+          <button class="btn btn-primary" onclick="alert('Пополнение в разработке')">Пополнить</button>
+          <button class="btn btn-secondary" onclick="alert('Вывод в разработке')">Вывести</button>
         </div>
       </div>
 
       <!-- Монетки -->
       <div class="coins-section">
-        <div class="coins-info">
+        <div>
           <div class="coins-title">Монетки P</div>
           <div class="coins-desc">За каждую сделку — 50 монеток. Трать их на билеты в розыгрышах.</div>
         </div>
-        <div class="coins-count">0</div>
+        <div class="coins-count" id="coins">0</div>
       </div>
 
       <!-- Карточки действий -->
       <div class="actions-grid">
-        <div class="action-card" onclick="alert('Переход к созданию сделки')">
+        <div class="action-card" onclick="alert('Создание новой сделки')">
           <div class="action-icon">➕</div>
           <div class="action-title">Новая сделка</div>
           <div class="action-subtitle">с гарантом</div>
         </div>
-        <div class="action-card" onclick="alert('Переход к моим сделкам')">
+        <div class="action-card" onclick="alert('Мои сделки')">
           <div class="action-icon">💼</div>
           <div class="action-title">Мои сделки</div>
           <div class="action-subtitle">и приглашения</div>
@@ -341,38 +309,27 @@
 
       <!-- Поиск -->
       <div class="search-bar">
-        <span style="color: var(--text-secondary); font-size: 18px;">🔍</span>
-        <input type="text" class="search-input" placeholder="Поиск сделок, игр и ников">
+        <span style="color: var(--text-secondary);">🔍</span>
+        <input type="text" class="search-input" placeholder="Поиск сделок, игр и ников" />
       </div>
 
-      <!-- Сервисные ссылки (как в меню Профиль) -->
+      <!-- Сервисные ссылки -->
       <div class="service-links">
-        <div class="service-item">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div class="service-icon">⏱️</div>
-            <div class="service-text">
-              <h4>История платежей</h4>
-            </div>
-          </div>
-          <span style="color: var(--text-secondary);">→</span>
+        <div class="section-title">Сервис</div>
+        <div class="service-item" onclick="alert('История платежей')">
+          <div class="service-icon">⏱️</div>
+          <div class="service-text"><h4>История платежей</h4></div>
+          <span class="arrow">→</span>
         </div>
-        <div class="service-item">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div class="service-icon">⭐</div>
-            <div class="service-text">
-              <h4>Отзывы</h4>
-            </div>
-          </div>
-          <span style="color: var(--text-secondary);">→</span>
+        <div class="service-item" onclick="alert('Отзывы')">
+          <div class="service-icon">⭐</div>
+          <div class="service-text"><h4>Отзывы</h4></div>
+          <span class="arrow">→</span>
         </div>
-        <div class="service-item">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div class="service-icon">❓</div>
-            <div class="service-text">
-              <h4>Помощь и правила</h4>
-            </div>
-          </div>
-          <span style="color: var(--text-secondary);">→</span>
+        <div class="service-item" onclick="alert('Помощь и правила')">
+          <div class="service-icon">❓</div>
+          <div class="service-text"><h4>Помощь и правила</h4></div>
+          <span class="arrow">→</span>
         </div>
       </div>
     </div>
@@ -387,11 +344,8 @@
         <span class="nav-icon">💼</span>
         <span>Сделки</span>
       </div>
-      <div class="nav-item" style="position: relative;">
-        <span class="nav-icon">➕</span>
-        <span>Создать</span>
-      </div>
-      <div class="nav-item" onclick="openSupportChat()">
+      <div class="nav-create" onclick="alert('Создать сделку')">+</div>
+      <div class="nav-item" onclick="openChats()">
         <span class="nav-icon">💬</span>
         <span>Чаты</span>
       </div>
@@ -406,28 +360,36 @@
       tg.ready();
       tg.expand();
 
-      // Имитация данных
+      const STORAGE_KEY = 'playerok-mini-app-state';
+
+      // Восстановление состояния из localStorage
       let balance = 0;
-      
-      function updateBalance() {
-        const el = document.getElementById('balance');
-        // Форматируем число как 0,00 ₽
-        el.textContent = balance.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₽';
-      }
-
-      // Кнопка «Чаты»: отправляем боту команду open_support_chat.
-      // Бот получит данные и пришлёт кнопку-ссылку для перехода в чат.
-      function openSupportChat() {
-        if (tg.sendData) {
-          tg.sendData('open_support_chat');
-        } else {
-          // Запасной вариант, если страница открыта не внутри Telegram (например, в обычном браузере)
-          alert('Откройте мини-апп через Telegram, чтобы работал чат');
+      let coins = 0;
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) {
+          balance = Number(saved.balance) || 0;
+          coins = Number(saved.coins) || 0;
         }
+      } catch (e) {}
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ balance, coins }));
       }
 
-      // Можно добавить логику начисления здесь
-      updateBalance();
+      function updateUI() {
+        document.getElementById('balance').textContent =
+          balance.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₽';
+        document.getElementById('coins').textContent = coins;
+      }
+
+      // Кнопка «Чаты» — переход на внешний сайт в новой вкладке
+      function openChats() {
+        window.open('https://example.com/chats', '_blank');
+      }
+
+      updateUI();
+      saveState();
     </script>
   </body>
 </html>
