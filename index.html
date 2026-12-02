@@ -182,12 +182,6 @@
     }
     .field input:focus { border-color: var(--accent); }
 
-    .link-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
-    .link-text {
-      background: var(--card2); border-radius: 10px; padding: 10px;
-      margin: 8px 0; font-size: 12px; color: var(--text);
-      word-break: break-all; user-select: all;
-    }
     .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 18px; }
     .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px 8px; text-align: center; }
     .stat-num { font-size: 22px; font-weight: 800; }
@@ -300,7 +294,7 @@
     </div>
     <button class="btn-gradient" onclick="createDeal()">🛡 Создать сделку</button>
     <div class="page-hint" style="margin-top:12px; text-align:center">
-      По приглашению продавец увидит карточку сделки в чате.
+      Ссылку-приглашение пришлют в чат с ботом.
     </div>
   </div>
 
@@ -405,7 +399,6 @@
   tg.ready();
   tg.expand();
 
-  // ===== Юзернейм твоего бота =====
   const BOT_USERNAME = "pgpgfdgdbot";
 
   // ===== Профиль из Telegram =====
@@ -460,7 +453,7 @@
     toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2500);
   }
 
-  // ===== Хранилище сделок =====
+  // ===== Хранилище сделок (локальная копия состояния) =====
   const KEY = 'demo-deals';
   function loadDeals() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
   function saveDealsLocal(list) { localStorage.setItem(KEY, JSON.stringify(list)); }
@@ -487,7 +480,7 @@
       (dealsFilter === 'Завершённые' && d.stage >= 4)
     );
     if (filtered.length === 0) {
-      list.innerHTML = '<div class="empty"><h3>Сделок нет</h3><p>Нажми «Создать сделку». Оплата останется у гаранта, пока обе стороны не подтвердят.</p><button class="btn-gradient" style="width:auto" onclick="go(\'create\')">Создать сделку</button></div>';
+      list.innerHTML = '<div class="empty"><h3>Сделок нет</h3><p>Создай сделку — ссылку-приглашение пришлют в чат с ботом.</p><button class="btn-gradient" style="width:auto" onclick="go(\'create\')">Создать сделку</button></div>';
       return;
     }
     list.innerHTML = filtered.map(d => {
@@ -506,7 +499,7 @@
     renderDeals();
   }
 
-  // ===== Создание сделки =====
+  // ===== Создание сделки: отправляем боту, он пришлёт короткую ссылку в чат =====
   function createDeal() {
     if (!MY_ID) {
       toast('⚠️ Открой приложение через бота — иначе сделка не свяжется с тобой');
@@ -517,62 +510,24 @@
     const partner = document.getElementById('deal-partner').value.trim().replace('@', '').toLowerCase();
     if (!title || !price || price <= 0 || !partner) { toast('Заполни название, цену и юзернейм'); return; }
 
-    const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-    const all = loadDeals();
-    all.unshift({
-      code, title, price, partner,
-      role: 'Покупатель', stage: 0,
-      stageTimes: ['', '', '', ''],
-      creatorName: MY_USERNAME || ('id' + MY_ID)
-    });
-    saveDealsLocal(all);
-
-    document.getElementById('deal-title').value = '';
-    document.getElementById('deal-price').value = '';
-    document.getElementById('deal-partner').value = '';
-
-    renderDeals();
-    renderState();
-    openDeal(code);
-    toast('Сделка создана! Отправь приглашение продавцу');
-  }
-
-  // ===== Payload сделки: ID покупателя зашит в ссылку — бот найдёт его всегда =====
-  function dealPayload(d) {
-    const who = MY_ID ? String(MY_ID) : (MY_USERNAME || 'nouser');
-    return 'deal_' + d.code + '_' + Math.round(d.price * 100) + '_' + who + '_' +
-      d.title.replace(/[\s_]+/g, '_').slice(0, 12);
-  }
-
-  function dealLink(code) {
-    const d = loadDeals().find(x => x.code === code);
-    if (!d) return '';
-    return 'https://t.me/' + BOT_USERNAME + '?start=' + dealPayload(d);
-  }
-
-  function copyLink(code) {
-    const link = dealLink(code);
-    if (!link) { toast('Сделка не найдена'); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(link).then(
-        () => toast('Приглашение скопировано! Отправь его продавцу'),
-        () => fallbackCopy(link)
-      );
-    } else {
-      fallbackCopy(link);
+    try {
+      tg.sendData(JSON.stringify({ action: 'create', title: title, price: price, partner: partner }));
+      // приложение закроется, бот пришлёт ссылку в чат
+    } catch (e) {
+      toast('⚠️ Открой приложение через бота — там создам сделку');
     }
   }
 
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); toast('Скопировано!'); } catch (e) { toast('Скопируй вручную: ' + text); }
-    document.body.removeChild(ta);
+  // ===== Повторная выдача ссылки на существующую сделку =====
+  function requestInvite(code) {
+    try {
+      tg.sendData(JSON.stringify({ action: 'invite', code: code }));
+    } catch (e) {
+      tg.openTelegramLink('https://t.me/' + BOT_USERNAME);
+    }
   }
 
-  // ===== Действия: локально + sendData боту (приложение закроется, бот зафиксирует) =====
+  // ===== Действия: локально + sendData боту =====
   function act(action, code) {
     const all = loadDeals();
     const d = all.find(x => x.code === code);
@@ -587,6 +542,22 @@
     } catch (e) {
       const p = action === 'pass' ? 'P' : 'C';
       tg.openTelegramLink('https://t.me/' + BOT_USERNAME + '?start=act_' + p + '_' + code);
+    }
+  }
+
+  // ===== Продавец принимает сделку =====
+  function acceptSale(code) {
+    const all = loadDeals();
+    const d = all.find(x => x.code === code);
+    if (!d) return;
+    d.stage = 1;
+    d.stageTimes[0] = new Date().toLocaleString('ru-RU');
+    saveDealsLocal(all);
+    openDeal(code);
+    try {
+      tg.sendData(JSON.stringify({ action: 'accept', code: code }));
+    } catch (e) {
+      tg.openTelegramLink('https://t.me/' + BOT_USERNAME + '?start=deal_' + code);
     }
   }
 
@@ -616,8 +587,9 @@
     document.getElementById('d-stages').innerHTML = html;
 
     const hints = [
-      'Отправь продавцу @' + d.partner + ' приглашение ниже — он увидит карточку сделки в чате.',
-      isSeller ? 'Подарок получен? Жми «Передал товар» ниже или кнопку в чате.' : 'Продавец готовит товар. Как передаст — появится кнопка подтверждения.',
+      isSeller ? 'Ты продавец этой сделки. Нажми «Принять сделку».' :
+        'Ссылку-приглашение получишь в чате с ботом — отправь её продавцу @' + d.partner + '.',
+      isSeller ? 'Товар получен покупателем? Жми «Передал товар».' : 'Продавец готовит товар. Как передаст — появится кнопка подтверждения.',
       isSeller ? 'Покупатель проверяет товар и подтвердит получение.' : 'Проверь товар. Всё ок? Жми «Подтвердить получение».',
       'Готово! Средства переведены продавцу.'
     ];
@@ -633,13 +605,10 @@
       actions = '<div class="done-note">🏁 Сделка завершена — средства переведены продавцу</div>';
     } else if (d.stage === 0) {
       if (isSeller) {
-        actions = '<div class="waiting"><span class="pulse-sm"></span> Покупатель отправит тебе приглашение в чат</div>';
+        actions = '<button class="btn-gradient" onclick="acceptSale(\'' + d.code + '\')">🛡 Принять сделку</button>';
       } else {
-        actions = '<div class="link-box">' +
-          '<div style="font-weight:700;color:var(--text);margin-bottom:6px">Приглашение для продавца</div>' +
-          'Отправь его продавцу @' + d.partner + ' — у него появится карточка сделки с этапами.' +
-          '<div class="link-text">' + dealLink(code) + '</div>' +
-          '<button class="btn-gradient" onclick="copyLink(\'' + d.code + '\')">Скопировать приглашение</button></div>';
+        actions = '<button class="btn-gradient" onclick="requestInvite(\'' + d.code + '\')">📨 Получить ссылку-приглашение</button>' +
+          '<div class="page-hint" style="text-align:center;margin-top:10px">Бот пришлёт её в чат — перешли продавцу.</div>';
       }
     } else if (d.stage === 1) {
       actions = isSeller
@@ -657,7 +626,7 @@
     go('deal');
   }
 
-  // ===== Синхронизация: пинги бота несут состояние в параметрах ссылки =====
+  // ===== Синхронизация: кнопка бота несёт состояние сделки в адресе =====
   function syncFromUrl() {
     const q = new URLSearchParams(window.location.search);
     const code = q.get('d');
@@ -672,7 +641,7 @@
       role: q.get('r') === 's' ? 'Продавец' : 'Покупатель',
       stage: parseInt(q.get('s') || '0', 10),
       stageTimes: (old && old.stageTimes) || ['', '', '', ''],
-      creatorName: (old && old.creatorName) || (q.get('c') || (q.get('r') === 's' ? '' : MY_USERNAME))
+      creatorName: (old && old.creatorName) || (q.get('c') || '')
     };
     if (old) Object.assign(old, incoming);
     else all.unshift(incoming);
@@ -694,7 +663,7 @@
     document.getElementById('stat-success').textContent = all.filter(d => d.stage >= 4).length;
   }
 
-  syncFromUrl();   // пинг от бота: подтянуть состояние и открыть сделку
+  syncFromUrl();   // открытие по кнопке бота: сразу на сделке
   renderDeals();
   renderState();
 </script>
