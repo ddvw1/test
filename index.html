@@ -22,7 +22,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; }
     body {
-      /* Чёрная тема + мелкие белые точки (звёздная пыль) */
+      /* Чёрная тема + мелкие белые точки */
       background-color: var(--bg);
       background-image:
         radial-gradient(1.5px 1.5px at 25px 35px, rgba(255,255,255,.55) 50%, transparent 51%),
@@ -42,7 +42,6 @@
       -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 560px; margin: 0 auto; padding: 16px; }
-
     .screen { display: none; animation: fade .25s ease; }
     .screen.active { display: block; }
     @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -73,11 +72,7 @@
     .balance-label { color: var(--muted); font-size: 13px; }
     .balance-value { font-size: 38px; font-weight: 800; letter-spacing: -1px; margin: 4px 0 18px; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn {
-      padding: 14px; border: none; border-radius: 14px;
-      font-size: 15px; font-weight: 700; cursor: pointer;
-      transition: transform .1s, opacity .15s;
-    }
+    .btn { padding: 14px; border: none; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform .1s, opacity .15s; }
     .btn:active { transform: scale(.97); opacity: .85; }
     .btn-light { background: #eef1f7; color: #10131a; }
     .btn-ghost { background: rgba(255,255,255,.05); color: var(--text); border: 1px solid var(--border); }
@@ -85,8 +80,7 @@
     .coins {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 18px; padding: 16px; margin-bottom: 16px;
-      display: flex; align-items: center; gap: 14px;
-      cursor: pointer; transition: background .15s;
+      display: flex; align-items: center; gap: 14px; cursor: pointer;
     }
     .coins:active { background: var(--card2); }
     .coin-logo {
@@ -105,11 +99,7 @@
     }
 
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-    .tile {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 18px; cursor: pointer;
-      transition: transform .1s, background .15s;
-    }
+    .tile { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; cursor: pointer; transition: transform .1s, background .15s; }
     .tile:active { transform: scale(.97); background: var(--card2); }
     .tile-icon {
       width: 44px; height: 44px; border-radius: 14px;
@@ -125,33 +115,19 @@
       border-radius: 16px; padding: 14px; margin-bottom: 18px;
       display: flex; align-items: center; gap: 10px;
     }
-    .search input {
-      flex: 1; background: transparent; border: none; outline: none;
-      color: var(--text); font-size: 15px;
-    }
+    .search input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 15px; }
     .search input::placeholder { color: var(--muted); }
 
     .sec-title { font-size: 13px; color: var(--muted); font-weight: 600; margin: 4px 0 10px; }
-
-    .list {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; overflow: hidden; margin-bottom: 18px;
-    }
-    .list-item {
-      display: flex; align-items: center; gap: 14px;
-      padding: 15px 16px; cursor: pointer; transition: background .15s;
-    }
+    .list { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 18px; }
+    .list-item { display: flex; align-items: center; gap: 14px; padding: 15px 16px; cursor: pointer; transition: background .15s; }
     .list-item:not(:last-child) { border-bottom: 1px solid var(--border); }
     .list-item:active { background: var(--card2); }
-    .li-icon {
-      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-size: 17px;
-    }
+    .li-icon { width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 17px; }
     .li-blue { background: rgba(91,140,255,.12); }
     .li-gold { background: rgba(242,181,68,.12); }
     .li-green { background: rgba(52,199,123,.12); }
     .li-purple { background: rgba(124,91,255,.12); }
-    .li-red { background: rgba(255,107,107,.12); }
     .li-text { flex: 1; }
     .li-title { font-size: 15px; font-weight: 600; }
     .li-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -162,23 +138,15 @@
     .tab { flex: 1; text-align: center; padding: 10px; border-radius: 11px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; }
     .tab.on { background: var(--card2); color: var(--text); }
     .chips { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px; }
-    .chip {
-      padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600;
-      background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      cursor: pointer; white-space: nowrap;
-    }
+    .chip { padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer; white-space: nowrap; }
     .chip.on { background: #fff; color: #10131a; border-color: transparent; }
-    .empty {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 22px; padding: 28px 20px; text-align: center;
-    }
+    .empty { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px 20px; text-align: center; }
     .empty h3 { font-size: 18px; margin-bottom: 8px; }
     .empty p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
     .btn-gradient {
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       color: #fff; border: none; border-radius: 14px;
-      padding: 14px 32px; font-size: 15px; font-weight: 700; cursor: pointer;
-      width: 100%;
+      padding: 14px 32px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%;
     }
     .btn-gradient:active { opacity: .85; transform: scale(.98); }
     .btn-danger {
@@ -186,14 +154,11 @@
       border: 1px solid rgba(255,107,107,.25); border-radius: 14px;
       padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%;
     }
-    .deal-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; margin-bottom: 10px; cursor: pointer;
-    }
+    .deal-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 10px; cursor: pointer; }
     .deal-card:active { background: var(--card2); }
-    .deal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .deal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
     .deal-title { font-weight: 700; font-size: 15px; }
-    .deal-status { font-size: 12px; font-weight: 700; }
+    .deal-status { font-size: 12px; font-weight: 700; flex-shrink: 0; }
     .st-green { color: var(--green); }
     .st-yellow { color: var(--yellow); }
     .st-muted { color: var(--muted); }
@@ -201,7 +166,6 @@
 
     .h1 { font-size: 26px; font-weight: 800; margin-bottom: 14px; }
 
-    /* Экран сделки */
     .deal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
     .back-btn {
       width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
@@ -211,22 +175,12 @@
     }
     .deal-headline { font-size: 20px; font-weight: 800; }
     .deal-subline { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .segment {
-      display: flex; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 4px; margin-bottom: 16px;
-    }
-    .segment .tab.on { background: var(--card2); }
-    .stages {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; margin-bottom: 14px;
-    }
+    .segment { display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 4px; margin-bottom: 16px; }
+    .stages { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
     .stages-label { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 1px; margin-bottom: 14px; }
     .stage { display: flex; gap: 12px; }
     .stage-line { display: flex; flex-direction: column; align-items: center; }
-    .stage-dot {
-      width: 12px; height: 12px; border-radius: 50%;
-      border: 2px solid var(--muted); flex-shrink: 0;
-    }
+    .stage-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); flex-shrink: 0; }
     .stage-dot.done { border-color: var(--green); background: transparent; box-shadow: 0 0 8px rgba(52,199,123,.5); }
     .stage-dot.active { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 8px rgba(91,140,255,.6); }
     .stage-connector { width: 2px; flex: 1; min-height: 18px; background: rgba(255,255,255,.12); margin: 4px 0; }
@@ -243,41 +197,31 @@
     .price-big { font-size: 30px; font-weight: 800; }
     .price-note { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
     .info-table { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
-    .info-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 16px; font-size: 14px;
-    }
+    .info-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; font-size: 14px; }
     .info-row:not(:last-child) { border-bottom: 1px solid var(--border); }
     .info-label { color: var(--muted); }
 
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    .field input, .field textarea {
+    .field input {
       width: 100%; background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 14px; color: var(--text); font-size: 15px; outline: none;
-      font-family: inherit;
     }
-    .field textarea { resize: none; height: 90px; }
-    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field input:focus { border-color: var(--accent); }
 
-    .chat-row { display: flex; align-items: center; gap: 14px; padding: 16px; cursor: pointer; }
-    .chat-row:active { background: var(--card2); }
-    .chat-avatar { position: relative; width: 48px; height: 48px; flex-shrink: 0; }
-    .chat-avatar .li-icon { width: 48px; height: 48px; border-radius: 16px; font-size: 22px; }
-    .online-dot {
-      position: absolute; right: -2px; bottom: -2px;
-      width: 14px; height: 14px; border-radius: 50%;
-      background: var(--green); border: 3px solid var(--card);
+    .link-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
+      font-size: 13px; color: var(--muted);
     }
-    .verified { color: #5b8cff; font-size: 13px; }
-    .chat-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
-    .chat-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .link-text {
+      background: var(--card2); border-radius: 10px; padding: 10px;
+      margin: 8px 0; font-size: 12px; color: var(--text);
+      word-break: break-all; user-select: all;
+    }
 
     .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 18px; }
-    .stat-box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px 8px; text-align: center;
-    }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px 8px; text-align: center; }
     .stat-num { font-size: 22px; font-weight: 800; }
     .stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
@@ -289,21 +233,13 @@
       padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
       display: flex; align-items: flex-end; justify-content: space-around;
     }
-    .nav-item {
-      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-      color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer;
-    }
+    .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; }
     .nav-item.on { color: #fff; }
     .nav-item.on .nav-pill { background: var(--card2); }
-    .nav-pill {
-      width: 44px; height: 30px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      transition: background .2s;
-    }
+    .nav-pill { width: 44px; height: 30px; border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: background .2s; }
     .nav-icon { font-size: 19px; }
     .nav-center {
-      width: 56px; height: 56px; margin-top: -28px;
-      border-radius: 50%; flex-shrink: 0;
+      width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; flex-shrink: 0;
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       display: flex; align-items: center; justify-content: center;
       font-size: 26px; color: #fff; cursor: pointer;
@@ -323,8 +259,8 @@
       <div class="user-row">
         <div class="avatar" id="avatar">DD</div>
         <div>
-          <div class="user-name" id="user-name">ddvw!/html</div>
-          <div class="user-tag" id="user-tag">@htmlxdd</div>
+          <div class="user-name" id="user-name">Гость</div>
+          <div class="user-tag" id="user-tag">открой через бота</div>
         </div>
       </div>
       <div class="badge">🛡 Гарант держит оплату до подтверждения</div>
@@ -358,11 +294,6 @@
       </div>
     </div>
 
-    <div class="search">
-      <span style="color:var(--muted)">🔍</span>
-      <input type="text" placeholder="Поиск сделок, игр и ников">
-    </div>
-
     <div class="sec-title">Сервис</div>
     <div class="list">
       <div class="list-item" onclick="toast('История платежей — демо-раздел')">
@@ -375,7 +306,7 @@
         <div class="li-text"><div class="li-title">Отзывы</div></div>
         <span class="chevron">›</span>
       </div>
-      <div class="list-item" onclick="toast('Помощь и правила — демо-раздел')">
+      <div class="list-item" onclick="openSupport()">
         <div class="li-icon li-green">❓</div>
         <div class="li-text"><div class="li-title">Помощь и правила</div></div>
         <span class="chevron">›</span>
@@ -386,13 +317,9 @@
   <!-- ================= СДЕЛКИ ================= -->
   <div class="screen" id="screen-deals">
     <div class="page-hint">Открой сделку — в строке статус и что сделать сейчас.</div>
-    <div class="search">
-      <span style="color:var(--muted)">🔍</span>
-      <input type="text" placeholder="Поиск: код, игра, ник, описание...">
-    </div>
     <div class="tabs">
       <div class="tab on" onclick="switchDealsTab(this)">Мои сделки</div>
-      <div class="tab" onclick="switchDealsTab(this)">Приглашения</div>
+      <div class="tab" onclick="toast('Приглашения — демо-раздел')">Приглашения</div>
     </div>
     <div class="chips" id="deal-chips">
       <div class="chip on" onclick="filterDeals(this,'Все')">Все</div>
@@ -414,42 +341,34 @@
       <input type="number" id="deal-price" placeholder="900">
     </div>
     <div class="field">
-      <label>Юзернейм второго участника (без @)</label>
+      <label>Юзернейм продавца (без @)</label>
       <input type="text" id="deal-partner" placeholder="durov572">
     </div>
     <button class="btn-gradient" onclick="createDeal()">🛡 Создать сделку</button>
     <div class="page-hint" style="margin-top:12px; text-align:center">
-      Второму участнику придёт ссылка: он нажмёт Start у бота — и сделка появится у него.
+      Скопируй ссылку и отправь продавцу: он нажмёт Start — и сделка появится у него.
     </div>
   </div>
 
   <!-- ================= ЧАТЫ ================= -->
   <div class="screen" id="screen-chats">
     <div class="h1">Чаты</div>
-    <div class="search">
-      <span style="color:var(--muted)">🔍</span>
-      <input type="text" placeholder="Поиск">
-    </div>
     <div class="list">
-      <div class="chat-row" onclick="openSupport()">
-        <div class="chat-avatar">
-          <div class="li-icon li-gold">🔔</div>
-          <div class="online-dot"></div>
-        </div>
+      <div class="list-item" onclick="openSupport()">
+        <div class="li-icon li-gold">🔔</div>
         <div class="li-text">
-          <div class="chat-name">Уведомления <span class="verified">✔</span></div>
-          <div class="chat-sub">Напоминания о сделках и заявках</div>
+          <div class="li-title">Уведомления</div>
+          <div class="li-sub">Напоминания о сделках</div>
         </div>
+        <span class="chevron">›</span>
       </div>
-      <div class="chat-row" onclick="openSupport()">
-        <div class="chat-avatar">
-          <div class="li-icon li-green">💬</div>
-          <div class="online-dot"></div>
-        </div>
+      <div class="list-item" onclick="openSupport()">
+        <div class="li-icon li-green">💬</div>
         <div class="li-text">
-          <div class="chat-name">Поддержка <span class="verified">✔</span></div>
-          <div class="chat-sub">Задать вопрос</div>
+          <div class="li-title">Поддержка</div>
+          <div class="li-sub">Задать вопрос</div>
         </div>
+        <span class="chevron">›</span>
       </div>
     </div>
   </div>
@@ -459,10 +378,10 @@
     <div class="h1">Профиль</div>
     <div class="hero" style="padding:18px; margin-bottom:16px">
       <div class="user-row" style="margin-bottom:0">
-        <div class="avatar">DD</div>
+        <div class="avatar" id="avatar2">DD</div>
         <div>
-          <div class="user-name" id="profile-name">ddvw!/html</div>
-          <div class="user-tag" id="profile-tag">@htmlxdd</div>
+          <div class="user-name" id="profile-name">Гость</div>
+          <div class="user-tag" id="profile-tag">открой через бота</div>
         </div>
       </div>
     </div>
@@ -475,39 +394,12 @@
     <div class="list">
       <div class="list-item" onclick="toast('Кошелёк — пополнение и вывод средств')">
         <div class="li-icon li-blue">💳</div>
-        <div class="li-text">
-          <div class="li-title">Кошелёк</div>
-          <div class="li-sub">Пополнение и вывод средств</div>
-        </div>
+        <div class="li-text"><div class="li-title">Кошелёк</div><div class="li-sub">Пополнение и вывод</div></div>
         <span class="chevron">›</span>
       </div>
       <div class="list-item" onclick="openSupport()">
         <div class="li-icon li-green">💬</div>
-        <div class="li-text">
-          <div class="li-title">Чат с поддержкой</div>
-          <div class="li-sub">Помощник в боте · только этот чат</div>
-        </div>
-        <span class="chevron">›</span>
-      </div>
-      <div class="list-item" onclick="toast('Официальный вход — только через этого бота')">
-        <div class="li-icon li-purple">✈️</div>
-        <div class="li-text">
-          <div class="li-title">Актуальный бот</div>
-          <div class="li-sub">Официальный вход</div>
-        </div>
-        <span class="chevron">›</span>
-      </div>
-    </div>
-    <div class="sec-title">Информация</div>
-    <div class="list">
-      <div class="list-item" onclick="toast('Справка и правила — раздел в разработке')">
-        <div class="li-icon li-blue">❓</div>
-        <div class="li-text"><div class="li-title">Справка и правила</div></div>
-        <span class="chevron">›</span>
-      </div>
-      <div class="list-item" onclick="toast('Знакомство с сервисом — короткий обзор функций')">
-        <div class="li-icon li-gold">✨</div>
-        <div class="li-text"><div class="li-title">Знакомство с сервисом</div></div>
+        <div class="li-text"><div class="li-title">Чат с поддержкой</div><div class="li-sub">Помощь в боте</div></div>
         <span class="chevron">›</span>
       </div>
     </div>
@@ -518,7 +410,7 @@
     <div class="deal-head">
       <div class="back-btn" onclick="go('deals')">←</div>
       <div>
-        <div class="deal-headline" id="d-code">— — NFT</div>
+        <div class="deal-headline" id="d-code">— — Сделка</div>
         <div class="deal-subline" id="d-status-line">—</div>
       </div>
     </div>
@@ -569,6 +461,9 @@
   tg.ready();
   tg.expand();
 
+  // ===== Имя бота для ссылок-приглашений (замени на свой username без @) =====
+  const BOT_USERNAME = "playeokbot";
+
   // ===== Имя из Telegram =====
   try {
     if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
@@ -577,13 +472,15 @@
       if (name) {
         document.getElementById('user-name').textContent = name;
         document.getElementById('profile-name').textContent = name;
+        const initials = (u.first_name ? u.first_name[0] : '') + (u.last_name ? u.last_name[0] : '');
+        if (initials) {
+          document.getElementById('avatar').textContent = initials;
+          document.getElementById('avatar2').textContent = initials;
+        }
       }
       if (u.username) {
         document.getElementById('user-tag').textContent = '@' + u.username;
         document.getElementById('profile-tag').textContent = '@' + u.username;
-      }
-      if (u.first_name && u.last_name) {
-        document.getElementById('avatar').textContent = u.first_name[0] + u.last_name[0];
       }
     }
   } catch (e) {}
@@ -597,14 +494,14 @@
     window.scrollTo(0, 0);
   }
 
-  // ===== Тост внутри приложения =====
+  // ===== Тост =====
   let toastTimer = null;
   function toast(text) {
     let t = document.getElementById('toast');
     if (!t) {
       t = document.createElement('div');
       t.id = 'toast';
-      t.style.cssText = 'position:fixed; left:50%; bottom:100px; transform:translateX(-50%); background:#22242c; color:#fff; padding:12px 20px; border-radius:14px; font-size:14px; font-weight:600; z-index:999; box-shadow:0 6px 20px rgba(0,0,0,.5); max-width:90%; text-align:center;';
+      t.style.cssText = 'position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#22242c;color:#fff;padding:12px 20px;border-radius:14px;font-size:14px;font-weight:600;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:90%;text-align:center;display:none;';
       document.body.appendChild(t);
     }
     t.textContent = text;
@@ -613,18 +510,21 @@
     toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2500);
   }
 
-  // ===== Хранилище сделок (демо) =====
+  // ===== Хранилище сделок =====
   const KEY = 'demo-deals';
-  function loadDeals() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { return []; } }
-  function saveDeals(list) { localStorage.setItem(KEY, JSON.stringify(list)); }
+  function loadDeals() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function saveDealsLocal(list) { localStorage.setItem(KEY, JSON.stringify(list)); }
 
   let dealsFilter = 'Все';
-  const STAGE_NAMES = ['Средства в резерве', 'Передача в чат', 'Подтверждение', 'Выплата продавцу'];
 
   function dealStatusLabel(d) {
     if (d.stage >= 4) return { text: '🟢 Завершена', cls: 'st-green' };
     if (d.stage >= 1) return { text: '🟡 Активна', cls: 'st-yellow' };
     return { text: '⚪ Ожидает старт', cls: 'st-muted' };
+  }
+
+  function fmt(n) {
+    return Number(n).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function renderDeals() {
@@ -636,24 +536,15 @@
       (dealsFilter === 'Завершённые' && d.stage >= 4)
     );
     if (filtered.length === 0) {
-      list.innerHTML = `
-        <div class="empty">
-          <h3>Сделок нет</h3>
-          <p>Нажми «Создать сделку». Оплата останется у гаранта, пока обе стороны не подтвердят.</p>
-          <button class="btn-gradient" style="width:auto" onclick="go('create')">Создать сделку</button>
-        </div>`;
+      list.innerHTML = '<div class="empty"><h3>Сделок нет</h3><p>Нажми «Создать сделку». Оплата останется у гаранта, пока обе стороны не подтвердят.</p><button class="btn-gradient" style="width:auto" onclick="go(\'create\')">Создать сделку</button></div>';
       return;
     }
     list.innerHTML = filtered.map(d => {
       const st = dealStatusLabel(d);
-      return `
-      <div class="deal-card" onclick="openDeal('${d.code}')">
-        <div class="deal-top">
-          <div class="deal-title">${d.code} — ${d.title}</div>
-          <div class="deal-status ${st.cls}">${st.text}</div>
-        </div>
-        <div class="deal-meta">💰 ${fmt(d.price)} ₽ · ${d.role === 'Покупатель' ? 'Продавец' : 'Покупатель'}: @${d.partner}</div>
-      </div>`;
+      return '<div class="deal-card" onclick="openDeal(\'' + d.code + '\')">' +
+        '<div class="deal-top"><div class="deal-title">' + d.code + ' — ' + d.title + '</div>' +
+        '<div class="deal-status ' + st.cls + '">' + st.text + '</div></div>' +
+        '<div class="deal-meta">💰 ' + fmt(d.price) + ' ₽ · @' + d.partner + '</div></div>';
     }).join('');
   }
 
@@ -670,121 +561,112 @@
     renderDeals();
   }
 
-  function fmt(n) {
-    return Number(n).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
-
   // ===== Создание сделки =====
   function createDeal() {
     const title = document.getElementById('deal-title').value.trim();
     const price = parseFloat(document.getElementById('deal-price').value);
-    let partner = document.getElementById('deal-partner').value.trim().replace('@', '');
+    const partner = document.getElementById('deal-partner').value.trim().replace('@', '').toLowerCase();
     if (!title || !price || price <= 0 || !partner) { toast('Заполни название, цену и юзернейм'); return; }
-    partner = partner.toLowerCase();
 
     const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-    const now = new Date();
-    const deal = {
-      code, title, price, partner,
-      role: 'Покупатель',
-      stage: 0, // 0 = ждём старт от продавца
-      createdAt: now.toLocaleString('ru-RU'),
-      stageTimes: ['', '', '', ''],
-    };
+    const me = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {};
     const all = loadDeals();
-    all.unshift(deal);
-    saveDeals(all);
+    all.unshift({
+      code, title, price, partner,
+      role: 'Покупатель', stage: 0,
+      stageTimes: ['', '', '', ''],
+      creatorId: me.id || 0
+    });
+    saveDealsLocal(all);
 
     document.getElementById('deal-title').value = '';
     document.getElementById('deal-price').value = '';
     document.getElementById('deal-partner').value = '';
 
-    // Отправляем сделку боту: бот пришлёт ссылку-приглашение в чат
-    if (tg.sendData) {
-      tg.sendData(JSON.stringify({ action: 'create_deal', code, title, price, partner }));
-      toast('Ссылка на сделку придёт в чат с ботом');
-    } else {
-      toast('Демо: открой мини-апп через бота, чтобы работала ссылка-приглашение');
-    }
     openDeal(code);
+    toast('Сделка создана! Скопируй ссылку и отправь продавцу');
   }
 
-  // ===== Экран сделки с этапами =====
+  // ===== Ссылка, несущая сделку в себе =====
+  function dealLink(code) {
+    const d = loadDeals().find(x => x.code === code);
+    if (!d) return '';
+    // Формат: deal_КОД_ценаВКопейках_ID_создателя_Название
+    const payload = 'deal_' + d.code + '_' + Math.round(d.price * 100) + '_' + (d.creatorId || 0) +
+      '_' + d.title.replace(/\s+/g, '_').slice(0, 24);
+    return 'https://t.me/' + BOT_USERNAME + '?start=' + payload;
+  }
+
+  function copyLink(code) {
+    const link = dealLink(code);
+    if (!link) { toast('Сделка не найдена'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(
+        () => toast('Ссылка скопирована! Отправь её продавцу'),
+        () => fallbackCopy(link)
+      );
+    } else {
+      fallbackCopy(link);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('Скопировано!'); } catch (e) { toast('Скопируй вручную: ' + text); }
+    document.body.removeChild(ta);
+  }
+
+  // ===== Экран сделки =====
   function openDeal(code) {
     const d = loadDeals().find(x => x.code === code);
     if (!d) return;
+
     const st = dealStatusLabel(d);
-
     document.getElementById('d-code').textContent = d.code + ' — ' + d.title;
-    document.getElementById('d-status-line').textContent =
-      st.text.replace(/🟢|🟡|⚪ /, '') + ' · ' + fmt(d.price) + ' ₽ · @' + d.partner;
+    document.getElementById('d-status-line').textContent = st.text.replace(/🟢|🟡|⚪ /, '') + ' · ' + fmt(d.price) + ' ₽ · @' + d.partner;
 
-    // Этапы
     const names = ['Средства в резерве', 'Передача в чат', 'Подтверждение', 'Выплата продавцу'];
-    let stagesHtml = '';
+    let html = '';
     names.forEach((name, i) => {
-      let dotCls = '';
-      let time = '';
+      let dotCls = '', time = '';
       if (d.stage > i) { dotCls = 'done'; time = d.stageTimes[i] || ''; }
-      else if (d.stage === i && d.stage >= 1) { dotCls = 'active'; }
-      else if (i === 0 && d.stage >= 0) { dotCls = d.stage === 0 ? 'active' : 'done'; }
-      stagesHtml += `
-        <div class="stage">
-          <div class="stage-line"><div class="stage-dot ${dotCls}"></div><div class="stage-connector"></div></div>
-          <div class="stage-body">
-            <div class="stage-name">${name}</div>
-            <div class="stage-time">${time}</div>
-          </div>
-        </div>`;
+      else if (d.stage === i && i === 0) { dotCls = 'active'; }
+      html += '<div class="stage"><div class="stage-line"><div class="stage-dot ' + dotCls + '"></div><div class="stage-connector"></div></div>' +
+        '<div class="stage-body"><div class="stage-name">' + name + '</div><div class="stage-time">' + time + '</div></div></div>';
     });
-    document.getElementById('d-stages').innerHTML = stagesHtml;
+    document.getElementById('d-stages').innerHTML = html;
 
-    // Подсказка
     const hints = [
-      'Ждём, пока продавец @' + d.partner + ' нажмёт Start по ссылке-приглашению.',
-      'Средства в резерве. Продавец передаёт товар и нажимает «Товар передан».',
-      'Проверь товар и подтверди получение — тогда деньги уйдут продавцу.',
-      'Готово! Средства переведены продавцу.',
+      'Скопируй ссылку ниже и отправь продавцу @' + d.partner + ' — пусть нажмёт Start.',
+      'Средства в резерве. Продавец передаёт товар и жмёт «Товар передан» в чате.',
+      'Проверь товар и подтверди получение — деньги уйдут продавцу.',
+      'Готово! Средства переведены продавцу.'
     ];
     document.getElementById('d-hint').textContent = hints[Math.min(d.stage, 3)];
 
-    // Деньги
-    const withCommission = d.price * 1.125;
     document.getElementById('d-price').textContent = fmt(d.price) + ' ₽';
-    document.getElementById('d-price-note').textContent =
-      'Покупатель платит ' + fmt(withCommission) + ' ₽ · комиссия 12.5%';
-
-    // Роли
+    document.getElementById('d-price-note').textContent = 'Покупатель платит ' + fmt(d.price * 1.125) + ' ₽ · комиссия 12.5%';
     document.getElementById('d-role').textContent = d.role;
     document.getElementById('d-seller').textContent = '@' + d.partner;
     document.getElementById('d-buyer').textContent = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.username)
       ? '@' + tg.initDataUnsafe.user.username : 'ты';
 
-    // Кнопки-действия
-    let actionsHtml = '';
+    let actions = '';
     if (d.stage === 0) {
-      actionsHtml = `
-        <div class="link-box" style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:14px; font-size:13px; color:var(--muted)">
-          <div style="font-weight:700; color:var(--text); margin-bottom:6px">Ссылка на сделку</div>
-          Если второй участник не получил карточку — скопируй и отправь ему в Telegram.
-          <button class="btn-gradient" style="margin-top:12px" onclick="copyLink('${d.code}')">Скопировать текст чата</button>
-        </div>`;
+      actions = '<div class="link-box">' +
+        '<div style="font-weight:700;color:var(--text);margin-bottom:6px">Ссылка на сделку</div>' +
+        'Отправь её продавцу в Telegram — по ней откроется бот с кнопкой Start.' +
+        '<div class="link-text" id="d-link">' + dealLink(code) + '</div>' +
+        '<button class="btn-gradient" onclick="copyLink(\'' + d.code + '\')">Скопировать ссылку</button></div>';
     } else if (d.stage === 2) {
-      actionsHtml = `<button class="btn-gradient" onclick="confirmDeal('${d.code}')">✅ Подтвердить получение</button>`;
+      actions = '<button class="btn-gradient" onclick="confirmDeal(\'' + d.code + '\')">✅ Подтвердить получение</button>';
     }
-    document.getElementById('d-actions').innerHTML = actionsHtml;
+    document.getElementById('d-actions').innerHTML = actions;
 
     go('deal');
-  }
-
-  function copyLink(code) {
-    const text = 'Прими мою сделку: открой бота и отправь /start deal_' + code;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => toast('Скопировано! Отправь второму участнику'));
-    } else {
-      if (tg.sendData) tg.sendData(JSON.stringify({ action: 'get_link', code }));
-      toast('Ссылка придёт в чат с ботом');
-    }
   }
 
   function confirmDeal(code) {
@@ -793,35 +675,23 @@
     if (!d) return;
     d.stage = 4;
     d.stageTimes[3] = new Date().toLocaleString('ru-RU');
-    saveDeals(all);
-    if (tg.sendData) tg.sendData(JSON.stringify({ action: 'deal_confirmed', code }));
+    saveDealsLocal(all);
     openDeal(code);
-    toast('Сделка завершена ✅ Средства переведены продавцу');
+    toast('Сделка завершена ✅');
   }
 
-  // ===== Чаты =====
+  // ===== Поддержка: открываем бота напрямую =====
   function openSupport() {
-    if (tg.sendData) {
-      tg.sendData('open_support_chat');
-      toast('Открываю чат с поддержкой...');
+    const link = 'https://t.me/' + pgpgfdgdbot + '?start=support';
+    if (tg.openTelegramLink) {
+      tg.openTelegramLink(link);
     } else {
-      toast('Открой мини-апп через Telegram — там чат работает');
+      window.open(link, '_blank');
     }
   }
 
-  // ===== Состояние профиля =====
-  const SKEY = 'mini-app-state';
-  let state = { balance: 0, coins: 0 };
-  try {
-    const saved = JSON.parse(localStorage.getItem(SKEY));
-    if (saved) state = Object.assign(state, saved);
-  } catch (e) {}
-
-  function saveState() { localStorage.setItem(SKEY, JSON.stringify(state)); }
-
+  // ===== Профиль =====
   function renderState() {
-    document.getElementById('balance').textContent = fmt(state.balance) + ' ₽';
-    document.getElementById('coins').textContent = state.coins;
     const all = loadDeals();
     document.getElementById('stat-deals').textContent = all.length;
     document.getElementById('stat-success').textContent = all.filter(d => d.stage >= 4).length;
@@ -829,7 +699,6 @@
 
   renderDeals();
   renderState();
-  saveState();
 </script>
 
 </body>
