@@ -391,7 +391,7 @@
         <span class="nav-icon">➕</span>
         <span>Создать</span>
       </div>
-      <div class="nav-item">
+      <div class="nav-item" onclick="openSupportChat()">
         <span class="nav-icon">💬</span>
         <span>Чаты</span>
       </div>
@@ -413,6 +413,17 @@
         const el = document.getElementById('balance');
         // Форматируем число как 0,00 ₽
         el.textContent = balance.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₽';
+      }
+
+      // Кнопка «Чаты»: отправляем боту команду open_support_chat.
+      // Бот получит данные и пришлёт кнопку-ссылку для перехода в чат.
+      function openSupportChat() {
+        if (tg.sendData) {
+          tg.sendData('open_support_chat');
+        } else {
+          // Запасной вариант, если страница открыта не внутри Telegram (например, в обычном браузере)
+          alert('Откройте мини-апп через Telegram, чтобы работал чат');
+        }
       }
 
       // Можно добавить логику начисления здесь
