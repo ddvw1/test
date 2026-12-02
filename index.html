@@ -76,27 +76,6 @@
     .btn-light { background: #eef1f7; color: #10131a; }
     .btn-ghost { background: rgba(255,255,255,.05); color: var(--text); border: 1px solid var(--border); }
 
-    .coins {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; margin-bottom: 16px;
-      display: flex; align-items: center; gap: 14px; cursor: pointer;
-    }
-    .coins:active { background: var(--card2); }
-    .coin-logo {
-      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
-      background: conic-gradient(#ff5b5b, #f2b544, #5b8cff, #7c5bff, #ff5b5b);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; color: #fff; font-size: 20px;
-    }
-    .coins-title { font-weight: 700; font-size: 15px; }
-    .coins-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-    .coin-count {
-      min-width: 34px; height: 34px; padding: 0 10px;
-      background: rgba(91,140,255,.12); color: #9db9ff;
-      border-radius: 17px; display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 15px; flex-shrink: 0;
-    }
-
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
     .tile { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; cursor: pointer; transition: transform .1s, background .15s; }
     .tile:active { transform: scale(.97); background: var(--card2); }
@@ -118,7 +97,6 @@
     .li-blue { background: rgba(91,140,255,.12); }
     .li-gold { background: rgba(242,181,68,.12); }
     .li-green { background: rgba(52,199,123,.12); }
-    .li-purple { background: rgba(124,91,255,.12); }
     .li-text { flex: 1; }
     .li-title { font-size: 15px; font-weight: 600; }
     .li-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -263,15 +241,6 @@
       </div>
     </div>
 
-    <div class="coins" onclick="toast('Монетки P — за каждую сделку 50 монеток')">
-      <div class="coin-logo">P</div>
-      <div style="flex:1">
-        <div class="coins-title">Монетки P</div>
-        <div class="coins-desc">За каждую сделку — 50 монеток. Трать их на билеты в розыгрышах.</div>
-      </div>
-      <div class="coin-count" id="coins">0</div>
-    </div>
-
     <div class="grid2">
       <div class="tile" onclick="go('create')">
         <div class="tile-icon">＋</div>
@@ -307,11 +276,7 @@
 
   <!-- ================= СДЕЛКИ ================= -->
   <div class="screen" id="screen-deals">
-    <div class="page-hint">Открой сделку — в строке статус и что сделать сейчас.</div>
-    <div class="tabs">
-      <div class="tab on" onclick="switchDealsTab(this)">Мои сделки</div>
-      <div class="tab" onclick="toast('Приглашения — демо-раздел')">Приглашения</div>
-    </div>
+    <div class="page-hint">Открой сделку — внутри статус и что сделать сейчас.</div>
     <div class="chips" id="deal-chips">
       <div class="chip on" onclick="filterDeals(this,'Все')">Все</div>
       <div class="chip" onclick="filterDeals(this,'Активные')">Активные</div>
@@ -337,7 +302,7 @@
     </div>
     <button class="btn-gradient" onclick="createDeal()">🛡 Создать сделку</button>
     <div class="page-hint" style="margin-top:12px; text-align:center">
-      Скопируй ссылку и отправь продавцу: он нажмёт Start — и сделка появится у него.
+      Скопируй ссылку-приглашение и отправь продавцу: он нажмёт Start — и карточка сделки с этапами появится у него.
     </div>
   </div>
 
@@ -511,7 +476,7 @@
   function dealStatusLabel(d) {
     if (d.stage >= 4) return { text: '🟢 Завершена', cls: 'st-green' };
     if (d.stage >= 1) return { text: '🟡 Активна', cls: 'st-yellow' };
-    return { text: '⚪ Ожидает старт', cls: 'st-muted' };
+    return { text: '⚪ Ожидает продавца', cls: 'st-muted' };
   }
 
   function fmt(n) {
@@ -537,12 +502,6 @@
         '<div class="deal-status ' + st.cls + '">' + st.text + '</div></div>' +
         '<div class="deal-meta">💰 ' + fmt(d.price) + ' ₽ · @' + d.partner + '</div></div>';
     }).join('');
-  }
-
-  function switchDealsTab(el) {
-    el.parentElement.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
-    el.classList.add('on');
-    renderDeals();
   }
 
   function filterDeals(el, f) {
@@ -575,10 +534,10 @@
     document.getElementById('deal-partner').value = '';
 
     openDeal(code);
-    toast('Сделка создана! Скопируй ссылку и отправь продавцу');
+    toast('Сделка создана! Отправь ссылку-приглашение продавцу');
   }
 
-  // ===== Ссылка, несущая сделку в себе =====
+  // ===== Ссылка-приглашение: сделка зашита в ссылку =====
   function dealLink(code) {
     const d = loadDeals().find(x => x.code === code);
     if (!d) return '';
@@ -593,7 +552,7 @@
     if (!link) { toast('Сделка не найдена'); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(link).then(
-        () => toast('Ссылка скопирована! Отправь её продавцу'),
+        () => toast('Приглашение скопировано! Отправь его продавцу'),
         () => fallbackCopy(link)
       );
     } else {
@@ -619,21 +578,21 @@
     document.getElementById('d-code').textContent = d.code + ' — ' + d.title;
     document.getElementById('d-status-line').textContent = st.text.replace(/🟢|🟡|⚪ /, '') + ' · ' + fmt(d.price) + ' ₽ · @' + d.partner;
 
-    const names = ['Средства в резерве', 'Передача в чат', 'Подтверждение', 'Выплата продавцу'];
+    const names = ['Средства в заморозке', 'Передача товара', 'Подтверждение покупателя', 'Сделка завершена'];
     let html = '';
     names.forEach((name, i) => {
       let dotCls = '', time = '';
-      if (d.stage > i) { dotCls = 'done'; time = d.stageTimes[i] || ''; }
-      else if (d.stage === i && i === 0) { dotCls = 'active'; }
+      if (d.stage > i) { dotCls = 'done'; time = d.stageTimes[i] || 'готово'; }
+      else if (d.stage === i && d.stage >= 1) { dotCls = 'active'; time = 'сейчас'; }
       html += '<div class="stage"><div class="stage-line"><div class="stage-dot ' + dotCls + '"></div><div class="stage-connector"></div></div>' +
         '<div class="stage-body"><div class="stage-name">' + name + '</div><div class="stage-time">' + time + '</div></div></div>';
     });
     document.getElementById('d-stages').innerHTML = html;
 
     const hints = [
-      'Скопируй ссылку ниже и отправь продавцу @' + d.partner + ' — пусть нажмёт Start.',
-      'Средства в резерве. Продавец передаёт товар и жмёт «Товар передан» в чате.',
-      'Проверь товар и подтверди получение — деньги уйдут продавцу.',
+      'Отправь продавцу @' + d.partner + ' ссылку-приглашение ниже — он нажмёт Start, и средства уйдут в заморозку.',
+      'Средства в заморозке. Продавец передаёт товар и жмёт «Товар передан» в чате с ботом.',
+      'Проверь товар и подтверди получение (в чате или здесь) — деньги уйдут продавцу.',
       'Готово! Средства переведены продавцу.'
     ];
     document.getElementById('d-hint').textContent = hints[Math.min(d.stage, 3)];
@@ -648,10 +607,10 @@
     let actions = '';
     if (d.stage === 0) {
       actions = '<div class="link-box">' +
-        '<div style="font-weight:700;color:var(--text);margin-bottom:6px">Ссылка на сделку</div>' +
-        'Отправь её продавцу в Telegram — по ней откроется бот с кнопкой Start.' +
+        '<div style="font-weight:700;color:var(--text);margin-bottom:6px">Ссылка-приглашение</div>' +
+        'Отправь её продавцу в Telegram — по ней откроется бот, и он увидит карточку сделки с этапами.' +
         '<div class="link-text" id="d-link">' + dealLink(code) + '</div>' +
-        '<button class="btn-gradient" onclick="copyLink(\'' + d.code + '\')">Скопировать ссылку</button></div>';
+        '<button class="btn-gradient" onclick="copyLink(\'' + d.code + '\')">Скопировать приглашение</button></div>';
     } else if (d.stage === 2) {
       actions = '<button class="btn-gradient" onclick="confirmDeal(\'' + d.code + '\')">✅ Подтвердить получение</button>';
     }
@@ -673,7 +632,7 @@
 
   // ===== Поддержка: открываем бота напрямую =====
   function openSupport() {
-    const link = 'https://t.me/' + BOT_USERNAME + '?start=support';
+    const link = 'https://t.me/' + pgpgfdgdbot + '?start=support';
     if (tg.openTelegramLink) {
       tg.openTelegramLink(link);
     } else {
