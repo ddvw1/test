@@ -1,17 +1,174 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тест</title>
-<style>
-  body { background: #14161d; color: #e8eaf2; font-family: Arial, sans-serif;
-         display: flex; align-items: center; justify-content: center;
-         height: 100vh; margin: 0; }
-  h1 { color: #6c8cff; }
-</style>
-</head>
-<body>
-  <h1>Pages работает ✅</h1>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Мой мини‑апп</title>
+    <!-- Подключаем SDK Telegram для работы внутри мессенджера -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+      :root {
+        /* Цвета подтягиваются из темы Telegram, если она подключена */
+        --bg-color: var(--tg-theme-bg-color, #ffffff);
+        --text-color: var(--tg-theme-text-color, #000000);
+        --secondary-color: var(--tg-theme-hint-color, #888888);
+        --button-bg: var(--tg-theme-button-color, #2481cc);
+        --button-text: var(--tg-theme-button-text-color, #ffffff);
+      }
+
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1 {
+        margin-top: 0;
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .stat-label {
+        color: var(--secondary-color);
+        font-size: 14px;
+      }
+
+      .stat-value {
+        font-weight: 600;
+        font-size: 18px;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+        background-color: var(--button-bg);
+        color: var(--button-text);
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+
+      button:active {
+        opacity: 0.8;
+      }
+
+      .footer {
+        margin-top: 20px;
+        font-size: 12px;
+        color: var(--secondary-color);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Баланс и прогресс</h1>
+
+    <div class="card">
+      <div class="stat-row">
+        <span class="stat-label">Текущий баланс</span>
+        <span class="stat-value" id="balance">0 ₽</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Уровень</span>
+        <span class="stat-value" id="level">1</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Опыт до следующего</span>
+        <span class="stat-value" id="xp">120 / 500 XP</span>
+      </div>
+    </div>
+
+    <button id="actionBtn">Получить награду</button>
+
+    <div class="footer">
+      Мини‑апп на GitHub Pages • Работает в Telegram
+    </div>
+
+    <script>
+      // Инициализация Telegram WebApp
+      const tg = window.Telegram.WebApp;
+      tg.ready();
+      tg.expand(); // Развернуть на весь экран
+
+      // Данные приложения
+      let balance = 0;
+      let level = 1;
+      let xp = 120;
+      const xpToNextLevel = 500;
+
+      // Элементы DOM
+      const balanceEl = document.getElementById('balance');
+      const levelEl = document.getElementById('level');
+      const xpEl = document.getElementById('xp');
+      const btn = document.getElementById('actionBtn');
+
+      // Обновление UI
+      function updateUI() {
+        balanceEl.textContent = `\${balance} ₽`;
+        levelEl.textContent = level;
+        xpEl.textContent = `${xp} / ${xpToNextLevel} XP`;
+      }
+
+      // Обработчик кнопки
+      btn.addEventListener('click', () => {
+        // Имитация получения награды
+        const reward = Math.floor(Math.random() * 50) + 10; // 10–59 ₽
+        balance += reward;
+
+        // Начисление опыта
+        const xpReward = Math.floor(Math.random() * 30) + 10;
+        xp += xpReward;
+
+        // Проверка повышения уровня
+        if (xp >= xpToNextLevel) {
+          level++;
+          xp -= xpToNextLevel;
+          alert(`Поздравляем! Вы перешли на уровень \${level} 🎉`);
+        }
+
+        updateUI();
+
+        // Отправляем данные обратно в Telegram (если нужно)
+        tg.sendData(`balance=${balance}&level=${level}&xp=\${xp}`);
+      });
+
+      // Сохраняем состояние при закрытии (опционально)
+      window.addEventListener('beforeunload', () => {
+        localStorage.setItem('mini-app-state', JSON.stringify({ balance, level, xp }));
+      });
+
+      // Восстанавливаем состояние при загрузке
+      const saved = localStorage.getItem('mini-app-state');
+      if (saved) {
+        const data = JSON.parse(saved);
+        balance = data.balance || 0;
+        level = data.level || 1;
+        xp = data.xp || 0;
+        updateUI();
+      }
+    </script>
+  </body>
 </html>
