@@ -7,21 +7,35 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0e1014;
-      --card: #1a1d24;
-      --card2: #22262f;
+      --bg: #060608;
+      --card: #121216;
+      --card2: #1a1a20;
       --text: #f2f4f8;
-      --muted: #8b93a3;
+      --muted: #8b8f9a;
       --accent: #5b8cff;
       --accent2: #7c5bff;
-      --border: rgba(255,255,255,0.07);
+      --border: rgba(255,255,255,0.06);
       --green: #34c77b;
       --yellow: #f2b544;
+      --red: #ff6b6b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; }
     body {
-      background: radial-gradient(1200px 500px at 50% -10%, #1b2340 0%, var(--bg) 60%);
+      /* Чёрная тема + мелкие белые точки (звёздная пыль) */
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(1.5px 1.5px at 25px 35px, rgba(255,255,255,.55) 50%, transparent 51%),
+        radial-gradient(1px 1px at 120px 90px, rgba(255,255,255,.4) 50%, transparent 51%),
+        radial-gradient(2px 2px at 210px 40px, rgba(255,255,255,.3) 50%, transparent 51%),
+        radial-gradient(1px 1px at 300px 160px, rgba(255,255,255,.45) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 60px 220px, rgba(255,255,255,.35) 50%, transparent 51%),
+        radial-gradient(1px 1px at 260px 280px, rgba(255,255,255,.4) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 160px 310px, rgba(255,255,255,.3) 50%, transparent 51%),
+        radial-gradient(1px 1px at 340px 60px, rgba(255,255,255,.5) 50%, transparent 51%),
+        radial-gradient(1px 1px at 20px 140px, rgba(255,255,255,.35) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 330px 230px, rgba(255,255,255,.3) 50%, transparent 51%);
+      background-size: 360px 360px;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       padding-bottom: 110px;
@@ -29,25 +43,16 @@
     }
     .container { max-width: 560px; margin: 0 auto; padding: 16px; }
 
-    /* ===== Экраны ===== */
     .screen { display: none; animation: fade .25s ease; }
     .screen.active { display: block; }
     @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-    /* ===== Карточка профиля/баланса ===== */
     .hero {
-      position: relative;
-      background: linear-gradient(160deg, #2b3a6b 0%, #1a1d2e 70%);
+      background: linear-gradient(160deg, #16181f 0%, #0c0d12 70%);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 22px;
       margin-bottom: 16px;
-      overflow: hidden;
-    }
-    .hero::after {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(300px 140px at 20% 0%, rgba(124,91,255,.25), transparent 70%);
-      pointer-events: none;
     }
     .user-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .avatar {
@@ -60,14 +65,14 @@
     .user-tag { font-size: 12px; color: var(--muted); }
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(91,140,255,.14); color: #9db9ff;
-      border: 1px solid rgba(91,140,255,.25);
+      background: rgba(91,140,255,.1); color: #9db9ff;
+      border: 1px solid rgba(91,140,255,.22);
       padding: 7px 12px; border-radius: 20px;
       font-size: 12px; font-weight: 600; margin-bottom: 16px;
     }
     .balance-label { color: var(--muted); font-size: 13px; }
     .balance-value { font-size: 38px; font-weight: 800; letter-spacing: -1px; margin: 4px 0 18px; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; z-index: 1; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn {
       padding: 14px; border: none; border-radius: 14px;
       font-size: 15px; font-weight: 700; cursor: pointer;
@@ -75,9 +80,8 @@
     }
     .btn:active { transform: scale(.97); opacity: .85; }
     .btn-light { background: #eef1f7; color: #10131a; }
-    .btn-ghost { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost { background: rgba(255,255,255,.05); color: var(--text); border: 1px solid var(--border); }
 
-    /* ===== Монетки ===== */
     .coins {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 18px; padding: 16px; margin-bottom: 16px;
@@ -95,12 +99,11 @@
     .coins-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
     .coin-count {
       min-width: 34px; height: 34px; padding: 0 10px;
-      background: rgba(91,140,255,.15); color: #9db9ff;
+      background: rgba(91,140,255,.12); color: #9db9ff;
       border-radius: 17px; display: flex; align-items: center; justify-content: center;
       font-weight: 700; font-size: 15px; flex-shrink: 0;
     }
 
-    /* ===== Карточки действий ===== */
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
     .tile {
       background: var(--card); border: 1px solid var(--border);
@@ -110,14 +113,13 @@
     .tile:active { transform: scale(.97); background: var(--card2); }
     .tile-icon {
       width: 44px; height: 44px; border-radius: 14px;
-      background: rgba(91,140,255,.14); color: #9db9ff;
+      background: rgba(91,140,255,.12); color: #9db9ff;
       display: flex; align-items: center; justify-content: center;
       font-size: 20px; margin-bottom: 26px;
     }
     .tile-title { font-size: 15px; font-weight: 700; }
     .tile-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
-    /* ===== Поиск ===== */
     .search {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 14px; margin-bottom: 18px;
@@ -129,10 +131,8 @@
     }
     .search input::placeholder { color: var(--muted); }
 
-    /* ===== Заголовки секций ===== */
     .sec-title { font-size: 13px; color: var(--muted); font-weight: 600; margin: 4px 0 10px; }
 
-    /* ===== Списки-ссылки ===== */
     .list {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 18px; overflow: hidden; margin-bottom: 18px;
@@ -147,16 +147,16 @@
       width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; font-size: 17px;
     }
-    .li-blue { background: rgba(91,140,255,.14); }
-    .li-gold { background: rgba(242,181,68,.14); }
-    .li-green { background: rgba(52,199,123,.14); }
-    .li-purple { background: rgba(124,91,255,.14); }
+    .li-blue { background: rgba(91,140,255,.12); }
+    .li-gold { background: rgba(242,181,68,.12); }
+    .li-green { background: rgba(52,199,123,.12); }
+    .li-purple { background: rgba(124,91,255,.12); }
+    .li-red { background: rgba(255,107,107,.12); }
     .li-text { flex: 1; }
     .li-title { font-size: 15px; font-weight: 600; }
     .li-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .chevron { color: var(--muted); }
 
-    /* ===== Экран «Сделки» ===== */
     .page-hint { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
     .tabs { display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-bottom: 12px; }
     .tab { flex: 1; text-align: center; padding: 10px; border-radius: 11px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; }
@@ -178,6 +178,13 @@
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       color: #fff; border: none; border-radius: 14px;
       padding: 14px 32px; font-size: 15px; font-weight: 700; cursor: pointer;
+      width: 100%;
+    }
+    .btn-gradient:active { opacity: .85; transform: scale(.98); }
+    .btn-danger {
+      background: rgba(255,107,107,.12); color: var(--red);
+      border: 1px solid rgba(255,107,107,.25); border-radius: 14px;
+      padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%;
     }
     .deal-card {
       background: var(--card); border: 1px solid var(--border);
@@ -189,10 +196,70 @@
     .deal-status { font-size: 12px; font-weight: 700; }
     .st-green { color: var(--green); }
     .st-yellow { color: var(--yellow); }
+    .st-muted { color: var(--muted); }
     .deal-meta { font-size: 13px; color: var(--muted); }
 
-    /* ===== Экран «Чаты» ===== */
     .h1 { font-size: 26px; font-weight: 800; margin-bottom: 14px; }
+
+    /* Экран сделки */
+    .deal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .back-btn {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: var(--card2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; cursor: pointer;
+    }
+    .deal-headline { font-size: 20px; font-weight: 800; }
+    .deal-subline { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .segment {
+      display: flex; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 4px; margin-bottom: 16px;
+    }
+    .segment .tab.on { background: var(--card2); }
+    .stages {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; margin-bottom: 14px;
+    }
+    .stages-label { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 1px; margin-bottom: 14px; }
+    .stage { display: flex; gap: 12px; }
+    .stage-line { display: flex; flex-direction: column; align-items: center; }
+    .stage-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2px solid var(--muted); flex-shrink: 0;
+    }
+    .stage-dot.done { border-color: var(--green); background: transparent; box-shadow: 0 0 8px rgba(52,199,123,.5); }
+    .stage-dot.active { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 8px rgba(91,140,255,.6); }
+    .stage-connector { width: 2px; flex: 1; min-height: 18px; background: rgba(255,255,255,.12); margin: 4px 0; }
+    .stage:last-child .stage-connector { display: none; }
+    .stage-body { padding-bottom: 18px; flex: 1; }
+    .stage:last-child .stage-body { padding-bottom: 0; }
+    .stage-name { font-size: 14px; font-weight: 600; }
+    .stage-time { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .price-block {
+      background: var(--card); border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: 18px; padding: 18px; margin-bottom: 14px;
+    }
+    .price-big { font-size: 30px; font-weight: 800; }
+    .price-note { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+    .info-table { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
+    .info-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; font-size: 14px;
+    }
+    .info-row:not(:last-child) { border-bottom: 1px solid var(--border); }
+    .info-label { color: var(--muted); }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .field input, .field textarea {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; color: var(--text); font-size: 15px; outline: none;
+      font-family: inherit;
+    }
+    .field textarea { resize: none; height: 90px; }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+
     .chat-row { display: flex; align-items: center; gap: 14px; padding: 16px; cursor: pointer; }
     .chat-row:active { background: var(--card2); }
     .chat-avatar { position: relative; width: 48px; height: 48px; flex-shrink: 0; }
@@ -206,7 +273,6 @@
     .chat-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
     .chat-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
-    /* ===== Экран «Профиль» ===== */
     .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 18px; }
     .stat-box {
       background: var(--card); border: 1px solid var(--border);
@@ -215,22 +281,10 @@
     .stat-num { font-size: 22px; font-weight: 800; }
     .stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-    /* ===== Форма новой сделки ===== */
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    .field input, .field textarea {
-      width: 100%; background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; color: var(--text); font-size: 15px; outline: none;
-      font-family: inherit;
-    }
-    .field textarea { resize: none; height: 90px; }
-    .field input:focus, .field textarea:focus { border-color: var(--accent); }
-
-    /* ===== Нижняя панель ===== */
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
       max-width: 560px; margin: 0 auto;
-      background: rgba(26,29,36,.9); backdrop-filter: blur(14px);
+      background: rgba(10,10,14,.92); backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
       display: flex; align-items: flex-end; justify-content: space-around;
@@ -263,7 +317,7 @@
 
 <div class="container">
 
-  <!-- ================= ЭКРАН: ГЛАВНАЯ ================= -->
+  <!-- ================= ГЛАВНАЯ ================= -->
   <div class="screen active" id="screen-home">
     <div class="hero">
       <div class="user-row">
@@ -329,7 +383,7 @@
     </div>
   </div>
 
-  <!-- ================= ЭКРАН: СДЕЛКИ ================= -->
+  <!-- ================= СДЕЛКИ ================= -->
   <div class="screen" id="screen-deals">
     <div class="page-hint">Открой сделку — в строке статус и что сделать сейчас.</div>
     <div class="search">
@@ -343,33 +397,33 @@
     <div class="chips" id="deal-chips">
       <div class="chip on" onclick="filterDeals(this,'Все')">Все</div>
       <div class="chip" onclick="filterDeals(this,'Активные')">Активные</div>
-      <div class="chip" onclick="filterDeals(this,'Нужен ответ')">Нужен ответ</div>
+      <div class="chip" onclick="filterDeals(this,'Завершённые')">Завершённые</div>
     </div>
     <div id="deals-list"></div>
   </div>
 
-  <!-- ================= ЭКРАН: СОЗДАТЬ ================= -->
+  <!-- ================= СОЗДАТЬ ================= -->
   <div class="screen" id="screen-create">
     <div class="h1">Новая сделка</div>
     <div class="field">
       <label>Что продаёшь / покупаешь</label>
-      <input type="text" id="deal-title" placeholder="Например: аккаунт GTA V (Steam)">
+      <input type="text" id="deal-title" placeholder="Например: NFT подарок">
     </div>
     <div class="field">
       <label>Цена, ₽</label>
-      <input type="number" id="deal-price" placeholder="1200">
+      <input type="number" id="deal-price" placeholder="900">
     </div>
     <div class="field">
-      <label>Описание и условия</label>
-      <textarea id="deal-desc" placeholder="Опиши товар, сроки передачи и условия возврата"></textarea>
+      <label>Юзернейм второго участника (без @)</label>
+      <input type="text" id="deal-partner" placeholder="durov572">
     </div>
-    <button class="btn-gradient" style="width:100%" onclick="createDeal()">🛡 Создать сделку</button>
+    <button class="btn-gradient" onclick="createDeal()">🛡 Создать сделку</button>
     <div class="page-hint" style="margin-top:12px; text-align:center">
-      Деньги останутся у гаранта, пока обе стороны не подтвердят сделку.
+      Второму участнику придёт ссылка: он нажмёт Start у бота — и сделка появится у него.
     </div>
   </div>
 
-  <!-- ================= ЭКРАН: ЧАТЫ ================= -->
+  <!-- ================= ЧАТЫ ================= -->
   <div class="screen" id="screen-chats">
     <div class="h1">Чаты</div>
     <div class="search">
@@ -400,7 +454,7 @@
     </div>
   </div>
 
-  <!-- ================= ЭКРАН: ПРОФИЛЬ ================= -->
+  <!-- ================= ПРОФИЛЬ ================= -->
   <div class="screen" id="screen-profile">
     <div class="h1">Профиль</div>
     <div class="hero" style="padding:18px; margin-bottom:16px">
@@ -459,28 +513,36 @@
     </div>
   </div>
 
-  <!-- ================= ЭКРАН: ДЕТАЛИ СДЕЛКИ ================= -->
+  <!-- ================= ДЕТАЛИ СДЕЛКИ ================= -->
   <div class="screen" id="screen-deal">
-    <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px">
-      <div class="tile-icon" style="margin:0; cursor:pointer" onclick="go('deals')">←</div>
-      <div class="h1" style="margin:0; font-size:20px" id="deal-detail-title">Сделка</div>
-    </div>
-    <div class="list">
-      <div class="list-item">
-        <div class="li-icon li-blue">💰</div>
-        <div class="li-text"><div class="li-title" id="deal-detail-price">—</div><div class="li-sub">Сумма сделки</div></div>
-      </div>
-      <div class="list-item">
-        <div class="li-icon li-green">👤</div>
-        <div class="li-text"><div class="li-title" id="deal-detail-seller">—</div><div class="li-sub">Продавец</div></div>
-      </div>
-      <div class="list-item">
-        <div class="li-icon li-gold">📌</div>
-        <div class="li-text"><div class="li-title" id="deal-detail-status">—</div><div class="li-sub">Статус</div></div>
+    <div class="deal-head">
+      <div class="back-btn" onclick="go('deals')">←</div>
+      <div>
+        <div class="deal-headline" id="d-code">— — NFT</div>
+        <div class="deal-subline" id="d-status-line">—</div>
       </div>
     </div>
-    <button class="btn-gradient" style="width:100%" onclick="toast('Оплата появится после подключения платежей')">🛡 Оплатить</button>
-    <div class="page-hint" style="margin-top:12px; text-align:center">Деньги у гаранта до подтверждения обеими сторонами.</div>
+    <div class="segment">
+      <div class="tab on">Сделка</div>
+      <div class="tab" onclick="toast('Чат сделки — демо')">Чат</div>
+    </div>
+    <div class="stages">
+      <div class="stages-label">ЭТАПЫ</div>
+      <div id="d-stages"></div>
+    </div>
+    <div class="page-hint" id="d-hint">—</div>
+    <div class="price-block">
+      <div class="price-big" id="d-price">—</div>
+      <div class="price-note" id="d-price-note">—</div>
+    </div>
+    <div class="info-table">
+      <div class="info-row"><span class="info-label">Роль</span><span id="d-role">Покупатель</span></div>
+      <div class="info-row"><span class="info-label">Продавец</span><span id="d-seller">—</span></div>
+      <div class="info-row"><span class="info-label">Покупатель</span><span id="d-buyer">—</span></div>
+    </div>
+    <div id="d-actions"></div>
+    <div style="height:10px"></div>
+    <button class="btn-danger" onclick="toast('Жалоба отправлена арбитражу (демо)')">Пожаловаться</button>
   </div>
 
 </div>
@@ -507,7 +569,7 @@
   tg.ready();
   tg.expand();
 
-  // ===== Имя пользователя из Telegram (если открыто внутри Telegram) =====
+  // ===== Имя из Telegram =====
   try {
     if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
       const u = tg.initDataUnsafe.user;
@@ -521,8 +583,7 @@
         document.getElementById('profile-tag').textContent = '@' + u.username;
       }
       if (u.first_name && u.last_name) {
-        const initials = u.first_name[0] + u.last_name[0];
-        document.getElementById('avatar').textContent = initials;
+        document.getElementById('avatar').textContent = u.first_name[0] + u.last_name[0];
       }
     }
   } catch (e) {}
@@ -536,14 +597,14 @@
     window.scrollTo(0, 0);
   }
 
-  // ===== Всплывающее уведомление внутри приложения (без alert) =====
+  // ===== Тост внутри приложения =====
   let toastTimer = null;
   function toast(text) {
     let t = document.getElementById('toast');
     if (!t) {
       t = document.createElement('div');
       t.id = 'toast';
-      t.style.cssText = 'position:fixed; left:50%; bottom:100px; transform:translateX(-50%); background:#2c3140; color:#fff; padding:12px 20px; border-radius:14px; font-size:14px; font-weight:600; z-index:999; box-shadow:0 6px 20px rgba(0,0,0,.5); max-width:90%; text-align:center;';
+      t.style.cssText = 'position:fixed; left:50%; bottom:100px; transform:translateX(-50%); background:#22242c; color:#fff; padding:12px 20px; border-radius:14px; font-size:14px; font-weight:600; z-index:999; box-shadow:0 6px 20px rgba(0,0,0,.5); max-width:90%; text-align:center;';
       document.body.appendChild(t);
     }
     t.textContent = text;
@@ -552,45 +613,48 @@
     toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2500);
   }
 
-  // ===== Сделки =====
-  const MOCK_DEALS = [
-    { title: 'Аккаунт GTA V (Steam)', price: '1 200 ₽', seller: '@seller1', status: 'Активные', cls: 'st-green', label: '🟢 Активна' },
-    { title: 'Гемы Neverland RP ×1000', price: '450 ₽', seller: '@seller2', status: 'Активные', cls: 'st-green', label: '🟢 Активна' },
-    { title: 'Прокачка Samp RP', price: '800 ₽', seller: '@seller3', status: 'Нужен ответ', cls: 'st-yellow', label: '🟡 Нужен ответ' },
-  ];
+  // ===== Хранилище сделок (демо) =====
+  const KEY = 'demo-deals';
+  function loadDeals() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { return []; } }
+  function saveDeals(list) { localStorage.setItem(KEY, JSON.stringify(list)); }
 
   let dealsFilter = 'Все';
+  const STAGE_NAMES = ['Средства в резерве', 'Передача в чат', 'Подтверждение', 'Выплата продавцу'];
+
+  function dealStatusLabel(d) {
+    if (d.stage >= 4) return { text: '🟢 Завершена', cls: 'st-green' };
+    if (d.stage >= 1) return { text: '🟡 Активна', cls: 'st-yellow' };
+    return { text: '⚪ Ожидает старт', cls: 'st-muted' };
+  }
 
   function renderDeals() {
     const list = document.getElementById('deals-list');
-    const filtered = MOCK_DEALS.filter(d => dealsFilter === 'Все' || d.status === dealsFilter);
+    const all = loadDeals();
+    const filtered = all.filter(d =>
+      dealsFilter === 'Все' ||
+      (dealsFilter === 'Активные' && d.stage < 4) ||
+      (dealsFilter === 'Завершённые' && d.stage >= 4)
+    );
     if (filtered.length === 0) {
       list.innerHTML = `
         <div class="empty">
           <h3>Сделок нет</h3>
           <p>Нажми «Создать сделку». Оплата останется у гаранта, пока обе стороны не подтвердят.</p>
-          <button class="btn-gradient" onclick="go('create')">Создать сделку</button>
+          <button class="btn-gradient" style="width:auto" onclick="go('create')">Создать сделку</button>
         </div>`;
       return;
     }
-    list.innerHTML = filtered.map((d, i) => `
-      <div class="deal-card" onclick="openDeal(${i})">
+    list.innerHTML = filtered.map(d => {
+      const st = dealStatusLabel(d);
+      return `
+      <div class="deal-card" onclick="openDeal('${d.code}')">
         <div class="deal-top">
-          <div class="deal-title">${d.title}</div>
-          <div class="deal-status ${d.cls}">${d.label}</div>
+          <div class="deal-title">${d.code} — ${d.title}</div>
+          <div class="deal-status ${st.cls}">${st.text}</div>
         </div>
-        <div class="deal-meta">💰 ${d.price} · Продавец: ${d.seller}</div>
-      </div>`).join('');
-  }
-
-  // ===== Открытие сделки внутри мини-аппа =====
-  function openDeal(i) {
-    const d = MOCK_DEALS[i];
-    document.getElementById('deal-detail-title').textContent = d.title;
-    document.getElementById('deal-detail-price').textContent = d.price;
-    document.getElementById('deal-detail-seller').textContent = d.seller;
-    document.getElementById('deal-detail-status').textContent = d.label;
-    go('deal');
+        <div class="deal-meta">💰 ${fmt(d.price)} ₽ · ${d.role === 'Покупатель' ? 'Продавец' : 'Покупатель'}: @${d.partner}</div>
+      </div>`;
+    }).join('');
   }
 
   function switchDealsTab(el) {
@@ -606,19 +670,136 @@
     renderDeals();
   }
 
+  function fmt(n) {
+    return Number(n).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
   // ===== Создание сделки =====
   function createDeal() {
     const title = document.getElementById('deal-title').value.trim();
-    const price = document.getElementById('deal-price').value.trim();
-    if (!title || !price) { toast('Заполни название и цену'); return; }
-    MOCK_DEALS.unshift({ title, price: price + ' ₽', seller: '@ты', status: 'Активные', cls: 'st-green', label: '🟢 Активна' });
-    dealsFilter = 'Все';
-    go('deals');
-    renderDeals();
-    toast('Сделка «' + title + '» создана ✅');
+    const price = parseFloat(document.getElementById('deal-price').value);
+    let partner = document.getElementById('deal-partner').value.trim().replace('@', '');
+    if (!title || !price || price <= 0 || !partner) { toast('Заполни название, цену и юзернейм'); return; }
+    partner = partner.toLowerCase();
+
+    const code = Math.random().toString(36).slice(2, 8).toUpperCase();
+    const now = new Date();
+    const deal = {
+      code, title, price, partner,
+      role: 'Покупатель',
+      stage: 0, // 0 = ждём старт от продавца
+      createdAt: now.toLocaleString('ru-RU'),
+      stageTimes: ['', '', '', ''],
+    };
+    const all = loadDeals();
+    all.unshift(deal);
+    saveDeals(all);
+
+    document.getElementById('deal-title').value = '';
+    document.getElementById('deal-price').value = '';
+    document.getElementById('deal-partner').value = '';
+
+    // Отправляем сделку боту: бот пришлёт ссылку-приглашение в чат
+    if (tg.sendData) {
+      tg.sendData(JSON.stringify({ action: 'create_deal', code, title, price, partner }));
+      toast('Ссылка на сделку придёт в чат с ботом');
+    } else {
+      toast('Демо: открой мини-апп через бота, чтобы работала ссылка-приглашение');
+    }
+    openDeal(code);
   }
 
-  // ===== Чаты: отправляем команду боту =====
+  // ===== Экран сделки с этапами =====
+  function openDeal(code) {
+    const d = loadDeals().find(x => x.code === code);
+    if (!d) return;
+    const st = dealStatusLabel(d);
+
+    document.getElementById('d-code').textContent = d.code + ' — ' + d.title;
+    document.getElementById('d-status-line').textContent =
+      st.text.replace(/🟢|🟡|⚪ /, '') + ' · ' + fmt(d.price) + ' ₽ · @' + d.partner;
+
+    // Этапы
+    const names = ['Средства в резерве', 'Передача в чат', 'Подтверждение', 'Выплата продавцу'];
+    let stagesHtml = '';
+    names.forEach((name, i) => {
+      let dotCls = '';
+      let time = '';
+      if (d.stage > i) { dotCls = 'done'; time = d.stageTimes[i] || ''; }
+      else if (d.stage === i && d.stage >= 1) { dotCls = 'active'; }
+      else if (i === 0 && d.stage >= 0) { dotCls = d.stage === 0 ? 'active' : 'done'; }
+      stagesHtml += `
+        <div class="stage">
+          <div class="stage-line"><div class="stage-dot ${dotCls}"></div><div class="stage-connector"></div></div>
+          <div class="stage-body">
+            <div class="stage-name">${name}</div>
+            <div class="stage-time">${time}</div>
+          </div>
+        </div>`;
+    });
+    document.getElementById('d-stages').innerHTML = stagesHtml;
+
+    // Подсказка
+    const hints = [
+      'Ждём, пока продавец @' + d.partner + ' нажмёт Start по ссылке-приглашению.',
+      'Средства в резерве. Продавец передаёт товар и нажимает «Товар передан».',
+      'Проверь товар и подтверди получение — тогда деньги уйдут продавцу.',
+      'Готово! Средства переведены продавцу.',
+    ];
+    document.getElementById('d-hint').textContent = hints[Math.min(d.stage, 3)];
+
+    // Деньги
+    const withCommission = d.price * 1.125;
+    document.getElementById('d-price').textContent = fmt(d.price) + ' ₽';
+    document.getElementById('d-price-note').textContent =
+      'Покупатель платит ' + fmt(withCommission) + ' ₽ · комиссия 12.5%';
+
+    // Роли
+    document.getElementById('d-role').textContent = d.role;
+    document.getElementById('d-seller').textContent = '@' + d.partner;
+    document.getElementById('d-buyer').textContent = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.username)
+      ? '@' + tg.initDataUnsafe.user.username : 'ты';
+
+    // Кнопки-действия
+    let actionsHtml = '';
+    if (d.stage === 0) {
+      actionsHtml = `
+        <div class="link-box" style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:14px; font-size:13px; color:var(--muted)">
+          <div style="font-weight:700; color:var(--text); margin-bottom:6px">Ссылка на сделку</div>
+          Если второй участник не получил карточку — скопируй и отправь ему в Telegram.
+          <button class="btn-gradient" style="margin-top:12px" onclick="copyLink('${d.code}')">Скопировать текст чата</button>
+        </div>`;
+    } else if (d.stage === 2) {
+      actionsHtml = `<button class="btn-gradient" onclick="confirmDeal('${d.code}')">✅ Подтвердить получение</button>`;
+    }
+    document.getElementById('d-actions').innerHTML = actionsHtml;
+
+    go('deal');
+  }
+
+  function copyLink(code) {
+    const text = 'Прими мою сделку: открой бота и отправь /start deal_' + code;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => toast('Скопировано! Отправь второму участнику'));
+    } else {
+      if (tg.sendData) tg.sendData(JSON.stringify({ action: 'get_link', code }));
+      toast('Ссылка придёт в чат с ботом');
+    }
+  }
+
+  function confirmDeal(code) {
+    const all = loadDeals();
+    const d = all.find(x => x.code === code);
+    if (!d) return;
+    d.stage = 4;
+    d.stageTimes[3] = new Date().toLocaleString('ru-RU');
+    saveDeals(all);
+    if (tg.sendData) tg.sendData(JSON.stringify({ action: 'deal_confirmed', code }));
+    openDeal(code);
+    toast('Сделка завершена ✅ Средства переведены продавцу');
+  }
+
+  // ===== Чаты =====
   function openSupport() {
     if (tg.sendData) {
       tg.sendData('open_support_chat');
@@ -628,22 +809,22 @@
     }
   }
 
-  // ===== Состояние (баланс, монетки, статистика) =====
-  const KEY = 'mini-app-state';
-  let state = { balance: 0, coins: 0, deals: 0, success: 0 };
+  // ===== Состояние профиля =====
+  const SKEY = 'mini-app-state';
+  let state = { balance: 0, coins: 0 };
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY));
+    const saved = JSON.parse(localStorage.getItem(SKEY));
     if (saved) state = Object.assign(state, saved);
   } catch (e) {}
 
-  function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); }
+  function saveState() { localStorage.setItem(SKEY, JSON.stringify(state)); }
 
   function renderState() {
-    document.getElementById('balance').textContent =
-      state.balance.toLocaleString('ru-RU', { minimumFractionDigits: 2 }) + ' ₽';
+    document.getElementById('balance').textContent = fmt(state.balance) + ' ₽';
     document.getElementById('coins').textContent = state.coins;
-    document.getElementById('stat-deals').textContent = state.deals;
-    document.getElementById('stat-success').textContent = state.success;
+    const all = loadDeals();
+    document.getElementById('stat-deals').textContent = all.length;
+    document.getElementById('stat-success').textContent = all.filter(d => d.stage >= 4).length;
   }
 
   renderDeals();
