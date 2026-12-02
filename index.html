@@ -541,7 +541,7 @@
     toast('Сделка создана! Отправь приглашение продавцу');
   }
 
-  // ===== Payload сделки (общий для ссылки-приглашения) =====
+  // ===== Payload сделки =====
   function dealPayload(d) {
     return 'deal_' + d.code + '_' + Math.round(d.price * 100) + '_' +
       (d.creatorName || 'nouser') + '_' + d.title.replace(/[\s_]+/g, '_').slice(0, 12);
@@ -589,7 +589,6 @@
     try {
       tg.sendData(JSON.stringify({ action: action, code: code }));
     } catch (e) {
-      // sendData не работает при открытии по прямой ссылке — идём через бота
       const p = action === 'pass' ? 'P' : 'C';
       tg.openTelegramLink('https://t.me/' + BOT_USERNAME + '?start=act_' + p + '_' + code);
     }
@@ -604,7 +603,6 @@
     d.stageTimes[0] = new Date().toLocaleString('ru-RU');
     saveDealsLocal(all);
     openDeal(code);
-    // Сообщаем боту: sendData, если доступен; иначе — через ссылку с полным payload
     try {
       tg.sendData(JSON.stringify({
         action: 'accept', code: code,
@@ -685,8 +683,15 @@
 
   // ===== Вход по приглашению: startapp открывает приложение сразу на сделке =====
   function syncFromStartapp() {
+    // Параметр может прийти в двух местах — проверяем оба
     let payload = '';
-    try { payload = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || ''; } catch (e) {}
+    try {
+      payload = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '';
+    } catch (e) {}
+    if (!payload) {
+      const q = new URLSearchParams(window.location.search);
+      payload = q.get('tgWebAppStartParam') || '';
+    }
     if (!payload || !payload.startsWith('deal_')) return;
 
     const chunks = payload.split('_');
@@ -750,6 +755,15 @@
     document.getElementById('stat-deals').textContent = all.length;
     document.getElementById('stat-success').textContent = all.filter(d => d.stage >= 4).length;
   }
+
+  // ===== Отладка: показываем, дошёл ли параметр приглашения =====
+  // После проверки работы удали блок debugStart() и его вызов!
+  (function debugStart() {
+    let sp = '';
+    try { sp = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || ''; } catch (e) {}
+    if (!sp) sp = new URLSearchParams(window.location.search).get('tgWebAppStartParam') || '';
+    setTimeout(() => toast(sp ? 'Параметр: ' + sp.slice(0, 40) : 'Параметр пустой'), 800);
+  })();
 
   syncFromStartapp();  // приглашение: сразу экран сделки
   syncFromUrl();       // пинг от бота: подтянуть состояние
