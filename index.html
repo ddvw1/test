@@ -84,6 +84,7 @@
     .li-green { background: rgba(52,199,123,.12); }
     .li-text { flex: 1; }
     .li-title { font-size: 15px; font-weight: 600; }
+    .li-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .chevron { color: var(--muted); }
 
     .page-hint { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
@@ -299,7 +300,7 @@
     </div>
     <button class="btn-gradient" onclick="createDeal()">🛡 Создать сделку</button>
     <div class="page-hint" style="margin-top:12px; text-align:center">
-      По приглашению продавец откроет сделку у себя.
+      По приглашению продавец увидит карточку сделки в чате.
     </div>
   </div>
 
@@ -681,7 +682,7 @@
 
   // ===== Поддержка =====
   function openSupport() {
-    const link = 'https://t.me/' + BOT_USERNAME + '?start=support';
+    const link = 'https://t.me/' + pgpgfdgdbot + '?start=support';
     if (tg.openTelegramLink) tg.openTelegramLink(link);
     else window.open(link, '_blank');
   }
