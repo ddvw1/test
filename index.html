@@ -21,14 +21,14 @@
         background-color: var(--bg-color);
         color: var(--text-main);
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        padding-bottom: 80px; /* Место под нижнюю панель */
+        padding-bottom: 80px;
       }
 
       .container {
         padding: 16px;
       }
 
-      /* Верхняя карточка с балансом (как на скриншоте) */
+      /* Баланс и профиль */
       .balance-card {
         background: var(--card-bg);
         border-radius: 24px;
@@ -108,7 +108,7 @@
 
       .btn:active { opacity: 0.8; }
 
-      /* Секция монет */
+      /* Монетки */
       .coins-section {
         background: var(--card-bg);
         border-radius: 16px;
@@ -142,7 +142,7 @@
         font-size: 18px;
       }
 
-      /* Сетка карточек действий */
+      /* Карточки действий */
       .actions-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -206,7 +206,46 @@
         color: var(--text-secondary);
       }
 
-      /* Нижняя панель навигации (как в Telegram) */
+      /* Сервисные ссылки */
+      .service-links {
+        margin-top: 20px;
+      }
+
+      .service-item {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 14px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .service-icon {
+        width: 24px;
+        height: 24px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        flex-shrink: 0;
+      }
+
+      .service-text h4 {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .service-text p {
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      /* Нижняя панель навигации */
       .nav-bar {
         position: fixed;
         bottom: 0;
@@ -250,46 +289,6 @@
         padding: 2px 6px;
         border-radius: 10px;
       }
-
-      /* Сервисные ссылки */
-      .service-links {
-        margin-top: 20px;
-      }
-
-      .service-item {
-        background: var(--card-bg);
-        border-radius: 12px;
-        padding: 14px;
-        border: 1px solid var(--border-color);
-        margin-bottom: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .service-icon {
-        width: 24px;
-        height: 24px;
-        background: rgba(255,255,255,0.1);
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-right: 12px;
-        flex-shrink: 0;
-      }
-
-      .service-text h4 {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text-main);
-      }
-
-      .service-text p {
-        font-size: 12px;
-        color: var(--text-secondary);
-      }
-
     </style>
   </head>
   <body>
@@ -345,7 +344,7 @@
         <input type="text" class="search-input" placeholder="Поиск сделок, игр и ников">
       </div>
 
-      <!-- Сервисные ссылки (как в меню Профиль) -->
+      <!-- Сервисные ссылки -->
       <div class="service-links">
         <div class="service-item">
           <div style="display: flex; align-items: center; gap: 12px;">
@@ -391,7 +390,8 @@
         <span class="nav-icon">➕</span>
         <span>Создать</span>
       </div>
-      <div class="nav-item">
+      <!-- Кнопка «Чаты» — переход на другой сайт -->
+      <div class="nav-item" onclick="openChats()">
         <span class="nav-icon">💬</span>
         <span>Чаты</span>
       </div>
@@ -411,12 +411,17 @@
       
       function updateBalance() {
         const el = document.getElementById('balance');
-        // Форматируем число как 0,00 ₽
         el.textContent = balance.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₽';
       }
 
-      // Можно добавить логику начисления здесь
       updateBalance();
+
+      // Переход на другой сайт при клике на «Чаты»
+      function openChats() {
+        // Замени ссылку ниже на нужный тебе сайт
+        const chatsUrl = 'https://example.com/chats';
+        window.open(chatsUrl, '_blank');
+      }
     </script>
   </body>
 </html>
